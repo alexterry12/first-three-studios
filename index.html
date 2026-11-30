@@ -87,8 +87,11 @@ button{font:inherit;color:inherit}
 .glass::after,.screen::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 26%)}
 .island{position:absolute;z-index:5;top:3.4%;left:50%;transform:translateX(-50%);width:30%;height:3.9%;border-radius:999px;background:#000}
 .statusbar{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:4.4% 8% 0;font-size:.74rem;font-weight:600;color:#fff;pointer-events:none}
-.post{position:relative;height:100%;overflow:hidden;background:#000;color:#fff}
+.post{position:relative;height:100%;overflow:hidden;background:#000 center/cover no-repeat;color:#fff}
 .post video,.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* a video stays invisible until it is really playing; until then the still picture underneath shows */
+.post video,.hero2 video{opacity:0;transition:opacity .35s ease}
+.post video.on,.hero2 video.on{opacity:1}
 .ad-meta{position:absolute;z-index:2;left:16px;right:64px;bottom:18px;display:flex;flex-direction:column;gap:4px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .ad-meta b{font-size:.86rem;font-weight:600}
 .ad-meta span{font-size:.74rem;opacity:.85}
@@ -136,7 +139,7 @@ button{font:inherit;color:inherit}
 .screen.go .cursor{transform:translate(0,0);opacity:1}
 .screen.leave .cursor{transform:translate(calc(var(--lw) * .09),calc(var(--lw) * -.05));opacity:0;transition:transform 1.5s cubic-bezier(.3,.7,.2,1),opacity .5s ease .9s}
 /* the laptop screen: one ad, full screen, the way a brand's homepage shows it */
-.hero2{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;color:#fff}
+.hero2{position:relative;flex:1;min-height:0;overflow:hidden;background:#000 50% 45%/cover no-repeat;color:#fff}
 .fgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 .hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,0) 46%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 24%)}
 .hnav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:1.7em;padding:1.3em 2em;font-size:.86em}
@@ -584,7 +587,7 @@ main.ordering>section:not(.start){display:none}
               <div class="cam"></div>
               <div class="screen" id="lap-screen">
                 <div class="chrome"><i></i><i></i><i></i><span>yourbrand.com</span></div>
-                <div class="hero2">
+                <div class="hero2" style="background-image:url(clips/roadwide.jpg)">
                   <video class="fgv" id="lap-video" muted loop playsinline preload="metadata" poster="clips/roadwide.jpg" src="clips/roadwide.mp4"></video>
                   <div class="hshade"></div>
                   <div class="hnav"><b>Your brand</b><span>New</span><span>Shop</span><span>About</span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div>
@@ -600,7 +603,7 @@ main.ordering>section:not(.start){display:none}
             <div class="glass">
               <div class="island"></div>
               <div class="statusbar"><span>3:00</span><span>5G</span></div>
-              <article class="post">
+              <article class="post" style="background-image:url(clips/dunk.jpg)">
                 <video muted loop playsinline preload="auto" poster="clips/dunk.jpg" src="clips/dunk.mp4"></video>
                 <span class="ad-flag">Spec ad</span>
                 <div class="ad-meta"><b>Spec film 04</b><span>Sneaker · not a client</span></div>
@@ -617,7 +620,7 @@ main.ordering>section:not(.start){display:none}
             <div class="glass">
               <div class="island"></div>
               <div class="statusbar"><span>3:00</span><span>5G</span></div>
-              <article class="post">
+              <article class="post" style="background-image:url(clips/chrome.jpg)">
                 <video muted loop playsinline preload="auto" poster="clips/chrome.jpg" src="clips/chrome.mp4"></video>
                 <span class="ad-flag">Spec ad</span>
                 <div class="ad-meta"><b>Spec film 02</b><span>Fragrance · not a client</span></div>
@@ -634,7 +637,7 @@ main.ordering>section:not(.start){display:none}
             <div class="glass">
               <div class="island"></div>
               <div class="statusbar"><span>3:00</span><span>5G</span></div>
-              <article class="post">
+              <article class="post" style="background-image:url(clips/razz.jpg)">
                 <video muted loop playsinline preload="auto" poster="clips/razz.jpg" src="clips/razz.mp4"></video>
                 <span class="ad-flag">Spec ad</span>
                 <div class="ad-meta"><b>Spec film 03</b><span>Drink · not a client</span></div>
@@ -1021,11 +1024,16 @@ main.ordering>section:not(.start){display:none}
   function play(v){if(!v)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
   function running(){return !paused&&heroOn&&document.visibilityState==="visible";}
   function activeVideo(){return device==="l"?lapV:vids[cur];}
-  function restart(v){try{v.currentTime=0;}catch(e){}}
+  function restart(v){try{if(v.readyState>0)v.currentTime=0;}catch(e){}}
+  /* phones and touch screens decode one hero video at a time; side phones show their still picture */
+  var lite=!!(window.matchMedia&&window.matchMedia("(max-width:760px), (pointer:coarse)").matches);
+  [].forEach.call(document.querySelectorAll(".post video,.hero2 video"),function(v){
+    v.addEventListener("playing",function(){v.classList.add("on");});
+  });
   /* the three phone ads all play while the phones are in view; the laptop ad plays while the laptop is */
   function sync(){
     var on=running(),ph=on&&(device==="p"||turning),lp=on&&(device==="l"||turning);
-    vids.forEach(function(v){if(ph)play(v);else v.pause();});
+    vids.forEach(function(v,i){if(ph&&(!lite||i===cur))play(v);else v.pause();});
     if(lp)play(lapV);else lapV.pause();
   }
 
@@ -1106,6 +1114,7 @@ main.ordering>section:not(.start){display:none}
       spin=cur;restart(vids[cur]);
       turn(function(){begin("p");});
     }else{
+      sync();
       rotateTo(cur,false,function(){begin("p");});
     }
   }
@@ -1113,7 +1122,7 @@ main.ordering>section:not(.start){display:none}
   phones.forEach(function(p,i){
     p.addEventListener("click",function(){
       if(busy||device!=="p"||i===cur)return;
-      busy=true;cur=i;
+      busy=true;cur=i;sync();
       rotateTo(i,true,function(){begin("p");});
     });
   });
@@ -1155,6 +1164,11 @@ main.ordering>section:not(.start){display:none}
   window.addEventListener("resize",place);
 
   place();begin("p");
+  /* some phones block video until the visitor touches the page (an iPhone in Low Power Mode does); start on the first touch */
+  var unlocked=false;
+  ["touchend","click","keydown"].forEach(function(n){
+    document.addEventListener(n,function(){if(unlocked)return;unlocked=true;sync();},{passive:true});
+  });
   /* opening move: the phones rise and fan out from behind the middle one */
   if(!still)tween(1600,function(e){intro=e;},function(){intro=1;},true);
   requestAnimationFrame(tick);
@@ -1263,7 +1277,8 @@ main.ordering>section:not(.start){display:none}
     function styleLabel(){var r=order.querySelector('input[name="style"]:checked');return r?r.getAttribute("data-label"):"We choose";}
     function brief(){
       var txt=function(n){return (order.elements[n].value||"").trim();},st=order.elements.style.value||"any",clip=STYLE[st]||"shoe",src="clips/"+clip+".mp4",lv=loves();
-      if(demoV.getAttribute("src")!==src){demoV.setAttribute("poster","clips/"+clip+".jpg");demoV.setAttribute("src",src);if(mainEl.classList.contains("ordering")){var q=demoV.play();if(q&&q.catch)q.catch(function(){});}}
+      demoV.parentNode.style.backgroundImage="url(clips/"+clip+".jpg)";
+      if(demoV.getAttribute("src")!==src){demoV.classList.remove("on");demoV.setAttribute("poster","clips/"+clip+".jpg");demoV.setAttribute("src",src);if(mainEl.classList.contains("ordering")){var q=demoV.play();if(q&&q.catch)q.catch(function(){});}}
       demoAi.hidden=st!=="person";
       var bn=txt("brand")||"Your brand",site=txt("link").replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];
       demoBrand.textContent=bn;demoBrand2.textContent=bn;
