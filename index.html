@@ -556,6 +556,61 @@ main.ordering>section:not(.start){display:none}
 /* the offer line on the phone's end card */
 .b3 em{font-style:normal;font-size:calc(var(--pw) * .05);font-weight:500;letter-spacing:-.01em;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
 .b3 em:empty{display:none}
+
+/* ===== order screen on a phone: the ad fills the visitor's own screen and questions slide up from the bottom ===== */
+.mb{display:none}
+@media (max-width:760px){
+  .top.ordering{display:none}
+  main.ordering .start{min-height:100dvh;background:#000}
+  .start .startgrid{display:block;padding:0}
+  .start .formside{display:none}
+  .start .summary{position:fixed;left:0;right:0;top:0;bottom:var(--mbh,46vh);z-index:40;margin:0;--pw:100vw;background:#000;gap:0;align-items:stretch;overflow:hidden;transition:bottom .3s ease}
+  .start .summary .halo,.start .summary .livetag,.start .summary .brief{display:none}
+  .start .demo{width:100%;height:100%;aspect-ratio:auto;border-radius:0;padding:0;background:#000;box-shadow:none}
+  .start .demo::before,.start .demo::after{display:none}
+  .start .demo .glass{border-radius:0}
+  .start .demo .island,.start .demo .statusbar,.start .demo .acts,.start .demo .bars{display:none}
+  .start .demo .ad-flag{display:none}
+  .start .demo .ad-flag.ai{display:block;top:calc(env(safe-area-inset-top,0px) + 100px);left:auto;right:5%}
+  .start .ticker{position:absolute;z-index:9;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);background:rgba(0,0,0,.62);color:#fff;padding:6px 13px;border-radius:999px;max-width:70%;min-height:0;font-size:.74rem}
+  .start .ticker.flash{animation:tickm .9s ease}
+  .mb{display:block}
+}
+@keyframes tickm{0%{opacity:0}30%{opacity:1}}
+.mb-top{position:fixed;z-index:42;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 0}
+.mb-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.mb-bars{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.mb-bars i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.mb-bars i.on{background:#fff}
+.mb-sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:80dvh;overflow:auto;-webkit-overflow-scrolling:touch;background:#0A0A0A;color:#fff;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -24px 44px rgba(0,0,0,.45)}
+.mb-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.mb-h span{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#8E8E8E;white-space:nowrap}
+.mb-h h3{font-size:1.3rem;font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.mb-hint{color:#A8A8A8;font-size:.95rem;line-height:1.4;margin-bottom:14px}
+.mb-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin:4px 0 14px;color:#D8D8D8;font-size:.98rem;line-height:1.35}
+.mb-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.mb-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;margin-top:.5em}
+.mb-opts{display:flex;flex-wrap:wrap;gap:8px}
+.mb-o{font:inherit;font-size:1rem;color:#fff;background:#151515;border:1px solid #3A3A3A;border-radius:999px;padding:12px 18px;cursor:pointer}
+.mb-o.on{background:#fff;color:#0A0A0A;border-color:#fff}
+.mb-sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mb-c{width:44px;height:44px;border-radius:50%;border:1px solid #4A4A4A;background:var(--c);padding:0;cursor:pointer}
+.mb-c.on{box-shadow:0 0 0 2px #0A0A0A,0 0 0 4px #fff}
+.mb-sw label{display:flex;align-items:center;gap:8px;color:#A8A8A8;font-size:.92rem}
+.mb-sw input[type=color]{width:44px;height:44px;padding:0;border:1px solid #4A4A4A;border-radius:50%;background:none;overflow:hidden;-webkit-appearance:none;appearance:none}
+.mb-sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.mb-sw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.mb-f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.mb-f span{font-size:.9rem;font-weight:600;color:#fff}
+.mb-f input{font:inherit;font-size:16px;color:#fff;background:#151515;border:1px solid #3A3A3A;border-radius:4px;padding:14px;width:100%;min-width:0;appearance:none;-webkit-appearance:none}
+.mb-f input::placeholder{color:#6A6A6A;font-style:italic}
+.mb-f input:focus{outline:none;border-color:#fff}
+.mb-file{display:inline-flex;align-items:center;gap:10px;border:1px dashed #6A6A6A;border-radius:4px;padding:13px 16px;color:#fff;font-size:.98rem;cursor:pointer;margin-bottom:12px}
+.mb-err{color:#FF8A8A;font-size:.94rem;margin:2px 0 10px}
+.mb-nav{display:flex;gap:10px;margin-top:16px}
+.mb-back{flex:none;font:inherit;font-size:1rem;color:#fff;background:transparent;border:1px solid #4A4A4A;border-radius:999px;padding:14px 20px;cursor:pointer}
+.mb-next{flex:1;font:inherit;font-size:1.05rem;font-weight:600;color:#0A0A0A;background:#fff;border:0;border-radius:999px;padding:15px 20px;cursor:pointer}
+.mb-fine{color:#8E8E8E;font-size:.86rem;line-height:1.4;margin-top:12px}
 </style>
 
 <header class="top">
@@ -992,6 +1047,10 @@ main.ordering>section:not(.start){display:none}
       </div>
       </div>
     </div>
+    <div class="mb" id="mb" hidden>
+      <div class="mb-top"><button class="mb-x" type="button" id="mb-x" aria-label="Close and go back to the site">&times;</button><div class="mb-bars" id="mb-bars" aria-hidden="true"></div></div>
+      <div class="mb-sheet" id="mb-sheet"><div id="mb-body"></div></div>
+    </div>
   </section>
 </main>
 
@@ -1241,7 +1300,8 @@ main.ordering>section:not(.start){display:none}
         customIn=document.getElementById("order-custom"),customColor="",LOOKS=["clean","bold","premium","natural"];
     function pick(name){return order.querySelector('input[name="'+name+'"]:checked');}
     function inkFor(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#0A0A0A":"#FFFFFF";}
-    function startVideos(on){[].forEach.call(startEl.querySelectorAll("video"),function(v){if(on){var q=v.play();if(q&&q.catch)q.catch(function(){});}else v.pause();});}
+    function isPhone(){return !!(window.matchMedia&&window.matchMedia("(max-width:760px)").matches);}
+    function startVideos(on){[].forEach.call(startEl.querySelectorAll("video"),function(v){if(on&&!(isPhone()&&v!==demoV)){var q=v.play();if(q&&q.catch)q.catch(function(){});}else v.pause();});}
     /* their own words: each finished sentence becomes one caption */
     var sayIns=[].slice.call(order.querySelectorAll(".say input"));
     function capOf(inp){
@@ -1361,16 +1421,16 @@ main.ordering>section:not(.start){display:none}
     ["dragleave","drop"].forEach(function(n){dropEl.addEventListener(n,function(){dropEl.classList.remove("over");});});
 
     var sumEl=startEl.querySelector(".summary");
-    function stick(){sumEl.style.top=Math.min(20,window.innerHeight-sumEl.offsetHeight-20)+"px";}
-    window.addEventListener("resize",stick);
+    function stick(){sumEl.style.top=isPhone()?"":Math.min(20,window.innerHeight-sumEl.offsetHeight-20)+"px";}
+    window.addEventListener("resize",function(){stick();mbSync();});
     function showStart(){
       if(!mainEl.classList.contains("ordering")){
         mainEl.classList.add("ordering");topEl.classList.add("ordering");startEl.hidden=false;
       }
-      summary();startVideos(true);window.scrollTo(0,0);stick();
+      summary();startVideos(true);window.scrollTo(0,0);stick();mbSync();
     }
     function showHome(target){
-      mainEl.classList.remove("ordering");topEl.classList.remove("ordering");startEl.hidden=true;startVideos(false);
+      mainEl.classList.remove("ordering");topEl.classList.remove("ordering");startEl.hidden=true;startVideos(false);mbSync();
       var el=target&&target!=="#top"?document.querySelector(target):null;
       if(el)el.scrollIntoView();else window.scrollTo(0,0);
     }
@@ -1394,6 +1454,142 @@ main.ordering>section:not(.start){display:none}
     window.addEventListener("popstate",function(){
       if(location.hash==="#start")showStart();else if(mainEl.classList.contains("ordering"))showHome(location.hash||"#top");
     });
+    /* ----- the phone version: one question at a time over a full-screen ad ----- */
+    var mb=document.getElementById("mb"),mbBody=document.getElementById("mb-body"),mbBars=document.getElementById("mb-bars"),mbSheet=document.getElementById("mb-sheet"),mbStep=0;
+    var SHOTS=[["close","Close-up"],["action","In action"],["person","Person using it"],["any","Not sure"]],
+        MLOOKS=[["clean","Clean"],["bold","Bold"],["premium","Premium"],["natural","Natural"],["","Not sure"]],
+        MCOLS=[["","We choose"],["#E63946","red"],["#F4802C","orange"],["#F9C74F","yellow"],["#2A9D8F","green"],["#3A86FF","blue"],["#8338EC","purple"],["#FF5D8F","pink"]];
+    function fire(node,type){node.dispatchEvent(new Event(type,{bubbles:true}));}
+    function mk(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+    function setRadio(name,value){
+      var r=value===""&&name==="look"?null:order.querySelector('input[name="'+name+'"][value="'+value+'"]');
+      if(!r){[].forEach.call(order.querySelectorAll('input[name="'+name+'"]'),function(x){x.checked=false;});brief();say("Look \u2192 we choose");jump(.5);return;}
+      r.checked=true;fire(r,"input");fire(r,"change");
+    }
+    function setText(name,val){var f=order.elements[name];f.value=val;fire(f,"input");}
+    function head(n,title,hint){
+      var h=mk("div","mb-h");if(n)h.appendChild(mk("span","",n+" of 6"));h.appendChild(mk("h3","",title));mbBody.appendChild(h);
+      if(hint)mbBody.appendChild(mk("p","mb-hint",hint));
+    }
+    function field(label,name,ph,type,mode){
+      var l=mk("label","mb-f");l.appendChild(mk("span","",label));
+      var i=mk("input");i.type=type||"text";i.value=order.elements[name].value||"";i.placeholder=ph;i.autocomplete="off";
+      if(mode)i.inputMode=mode;if(type==="email"||mode==="url"){i.autocapitalize="none";i.spellcheck=false;}
+      i.addEventListener("input",function(){setText(name,i.value);});
+      l.appendChild(i);mbBody.appendChild(l);return i;
+    }
+    function options(list,current,onPick){
+      var box=mk("div","mb-opts");
+      list.forEach(function(o){var bt=mk("button","mb-o"+(o[0]===current?" on":""),o[1]);bt.type="button";
+        bt.addEventListener("click",function(){onPick(o[0]);mbRender();});box.appendChild(bt);});
+      mbBody.appendChild(box);
+    }
+    function nav(nextLabel,onNext,noBack){
+      var n=mk("div","mb-nav");
+      if(!noBack){var bk=mk("button","mb-back","Back");bk.type="button";bk.addEventListener("click",function(){mbStep=Math.max(0,mbStep-1);mbRender();});n.appendChild(bk);}
+      var nx=mk("button","mb-next",nextLabel);nx.type="button";nx.addEventListener("click",onNext||function(){mbStep++;mbRender();});n.appendChild(nx);
+      mbBody.appendChild(n);
+    }
+    function curShot(){return order.elements.style.value||"any";}
+    function curLook(){var r=pick("look");return r?r.value:"";}
+    function curCol(){if(customColor)return "custom";var r=pick("color");return r?r.value:"";}
+    function mbRender(){
+      mbBody.textContent="";
+      mbBars.textContent="";for(var k=1;k<=6;k++)mbBars.appendChild(mk("i",k<=mbStep?"on":""));
+      if(mbStep===0){
+        head(0,"Sketch your ad in two minutes.","The picture above is a rough sketch of an ad. Answer a few quick questions and watch it change.");
+        var ul=mk("ul","mb-list");
+        ["Tap your answers. The sketch updates as you go.","It is only a sketch. Your finished ads are made from scratch around your product.","Nothing is charged until the last step."].forEach(function(t){ul.appendChild(mk("li","",t));});
+        mbBody.appendChild(ul);
+        nav("Start",null,true);
+      }else if(mbStep===1){
+        head(1,"What is your brand called?","Type it and watch it appear on the ad above.");
+        field("Brand name","brand","Example: Glow Lab");
+        nav("Next");
+      }else if(mbStep===2){
+        head(2,"Pick the kind of shot.","Tap one, or swipe the ad left and right to flip through them.");
+        options(SHOTS,curShot(),function(v){setRadio("style",v);});
+        nav("Next");
+      }else if(mbStep===3){
+        head(3,"Pick a look.","Each look changes the lettering and the feel. Tap one, or swipe the ad.");
+        options(MLOOKS,curLook(),function(v){setRadio("look",v);});
+        nav("Next");
+      }else if(mbStep===4){
+        head(4,"Pick your brand colour.","The button and captions on the ad turn this colour.");
+        var sw=mk("div","mb-sw"),cc=curCol();
+        MCOLS.forEach(function(c){
+          var bt;if(c[0]===""){bt=mk("button","mb-o"+(cc===""?" on":""),c[1]);}else{bt=mk("button","mb-c"+(cc===c[0]?" on":""));bt.style.setProperty("--c",c[0]);bt.setAttribute("aria-label",c[1]);}
+          bt.type="button";bt.addEventListener("click",function(){setRadio("color",c[0]);mbRender();});sw.appendChild(bt);
+        });
+        var lab=mk("label"),ci=mk("input");ci.type="color";ci.value=customColor||"#3A86FF";
+        ci.addEventListener("input",function(){customIn.value=ci.value;fire(customIn,"input");});
+        lab.appendChild(ci);lab.appendChild(mk("span","","Exact colour"));sw.appendChild(lab);
+        mbBody.appendChild(sw);
+        nav("Next");
+      }else if(mbStep===5){
+        head(5,"Say it in your own words.","Optional. Finish any of these and they become the captions on the ad. The grey text is only an example.");
+        field("People love it because","p1","Example: it keeps drinks cold for 24 hours");
+        field("It is different because","p2","Example: it is the only one made from recycled steel");
+        field("It is perfect for","p3","Example: busy parents who hate washing up");
+        field("Right now we are offering","p4","Example: 20% off your first order");
+        nav("Next");
+      }else if(mbStep===6){
+        head(6,"Last step: where do we send your ads?","Pick a plan and tell us who you are.");
+        var pi=0;[].forEach.call(radios,function(r,k){if(r.checked)pi=k;});
+        options([[0,"3 ads \u00b7 $300"],[1,"4 a month \u00b7 $400"],[2,"8 a month \u00b7 $750"]],pi,function(v){radios[v].checked=true;fire(radios[v],"input");fire(radios[v],"change");});
+        mbBody.appendChild(mk("p","mb-hint",""));
+        field("Your name","name","Example: Sam Lee");
+        field("Work email","email","Example: sam@yourbrand.com","email","email");
+        field("Link to your product","link","Example: yourstore.com/product","text","url");
+        var fl=mk("label","mb-file",photoCount?photoCount+(photoCount===1?" photo added":" photos added"):"Add product photos (optional)");fl.setAttribute("for","order-files-in");mbBody.appendChild(fl);
+        var er=mk("p","mb-err","");er.id="mb-err";er.hidden=true;mbBody.appendChild(er);
+        nav("Continue to payment",function(){
+          var need=[["brand","brand name"],["name","your name"],["email","work email"],["link","product link"]].filter(function(f){return !(order.elements[f[0]].value||"").trim();}).map(function(f){return f[1];});
+          if(need.length){er.textContent="Still needed: "+need.join(", ")+"."+(need.indexOf("brand name")>-1?" The brand name is on step 1.":"");er.hidden=false;mbFit();return;}
+          order.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+          if(sent.hidden){er.textContent=oerr.textContent||"Please check your answers.";er.hidden=false;mbFit();return;}
+          mbStep=7;mbRender();
+        });
+        mbBody.appendChild(mk("p","mb-fine","Next: secure checkout. Full refund if we cannot make ads for your product."));
+      }else{
+        head(0,document.getElementById("pay-head").textContent,document.getElementById("pay-text").textContent);
+        var note=mk("p","mb-err","Preview only: the checkout is not connected yet, so nothing was charged or sent.");note.hidden=true;
+        var n2=mk("div","mb-nav"),bk2=mk("button","mb-back","Edit"),py=mk("button","mb-next",opay.textContent);
+        bk2.type="button";py.type="button";
+        bk2.addEventListener("click",function(){oback.click();mbStep=6;mbRender();});
+        py.addEventListener("click",function(){opay.click();note.hidden=document.getElementById("pay-note").hidden;mbFit();});
+        n2.appendChild(bk2);n2.appendChild(py);mbBody.appendChild(n2);mbBody.appendChild(note);
+        mbBody.appendChild(mk("p","mb-fine","Secure checkout by Stripe. If we cannot make strong ads for your product, you get a full refund."));
+      }
+      mbSheet.scrollTop=0;mbFit();
+    }
+    function mbFit(){sumEl.style.setProperty("--mbh",Math.max(0,mbSheet.offsetHeight-20)+"px");}
+    if(window.ResizeObserver)new ResizeObserver(function(){if(!mb.hidden)mbFit();}).observe(mbSheet);
+    function mbSync(){
+      var on=isPhone()&&mainEl.classList.contains("ordering");
+      mb.hidden=!on;
+      document.documentElement.style.overflow=on?"hidden":"";
+      if(on)mbRender();else sumEl.style.removeProperty("--mbh");
+    }
+    document.getElementById("mb-x").addEventListener("click",function(){
+      showHome("#top");try{history.pushState({},"","#top");}catch(e){}
+    });
+    /* swipe the ad to flip through the choices of the current step */
+    var sx=0,sy=0;
+    sumEl.addEventListener("touchstart",function(ev){sx=ev.touches[0].clientX;sy=ev.touches[0].clientY;},{passive:true});
+    sumEl.addEventListener("touchend",function(ev){
+      if(mb.hidden)return;
+      var t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+      if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;
+      var list=mbStep===2?SHOTS:mbStep===3?MLOOKS:mbStep===4?MCOLS:null;if(!list)return;
+      var cv=mbStep===2?curShot():mbStep===3?curLook():curCol(),i=0;
+      list.forEach(function(o,k){if(o[0]===cv)i=k;});
+      i=(i+(dx<0?1:-1)+list.length)%list.length;
+      setRadio(mbStep===2?"style":mbStep===3?"look":"color",list[i][0]);mbRender();
+    },{passive:true});
+    demoBrand.addEventListener("click",function(){if(!mb.hidden&&mbStep>1&&mbStep<7){mbStep=1;mbRender();}});
+    fileIn.addEventListener("change",function(){if(!mb.hidden)setTimeout(mbRender,0);});
+
     summary();brief();
     if(location.hash==="#start")showStart();
     var request="";
