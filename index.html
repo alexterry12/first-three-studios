@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>First Three Studios</title>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a white page set in black. The hero is a working phone whose feed the
+   visitor scrolls; a stopwatch beside it counts how long each ad holds them.
+   Single light look by choice: this is a white brand site in every theme. */
+:root{
+  --white:#FFFFFF; --ink:#0A0A0A; --soft:#6B6B6B; --hair:#E4E4E4; --wash:#F4F4F4; --mid:#BDBDBD;
+  --device:#0B0B0C; --device-edge:#2C2C2E; --metal-a:#E6E6E8; --metal-b:#BFC0C4;
+  --display:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--white);color:var(--ink);font-family:var(--display);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2{font-weight:600;letter-spacing:-.05em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(3.1rem,9.4vw,8.6rem)}
+h2{font-size:clamp(2.2rem,6vw,5rem)}
+h3{font-size:1.06rem;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.soft{color:var(--soft)}
+
+/* header */
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 26px;padding-block:20px}
+.mark{font-weight:600;letter-spacing:-.03em;font-size:1.08rem;text-decoration:none;display:inline-flex;align-items:baseline;gap:8px}
+.mark sup{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--soft);font-weight:400}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;font-size:.95rem}
+.nav a{text-decoration:none;color:var(--soft)}
+.nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--white);text-decoration:none;font-weight:500;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
+.pill:hover{background:var(--white);color:var(--ink)}
+.pill.line{background:var(--white);color:var(--ink)}
+.pill.line:hover{background:var(--ink);color:var(--white)}
+.nav a.pill{color:var(--white)}
+.nav a.pill:hover{color:var(--ink)}
+
+/* hero: one stage in the middle. Three phones turn like a carousel, then orbit away and a laptop takes their place. */
+.hero{overflow-x:clip;--pw:clamp(220px,60vw,290px);--ph:calc(var(--pw) * 2.1333);--lw:min(calc(100vw - 44px),calc(var(--pw) * 3.15),800px)}
+@media (min-width:760px){.hero{--pw:max(214px,min(clamp(250px,23vw,310px),calc((100vh - 370px) * .46875)))}}
+.hero .wrap{padding-block:clamp(10px,2vw,26px) clamp(48px,7vw,96px);display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.2vw,26px)}
+.hero h1{text-align:center;font-size:clamp(2.7rem,7.6vw,6.6rem);max-width:13em}
+/* on computer-sized windows the headline always stays on one line */
+@media (min-width:720px){.hero h1{white-space:nowrap;max-width:none;font-size:min(6.15rem,calc((100vw - 64px) / 12.5))}}
+.lede{text-align:center;font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.42;letter-spacing:-.015em;max-width:34em;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stage{position:relative;width:100%;height:var(--ph);perspective:1800px;margin-block:clamp(6px,1.4vw,18px) 0}
+.orbit{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.dev{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform,opacity}
+.glow{position:absolute;left:50%;top:50%;width:calc(var(--pw) * 3.3);height:calc(var(--ph) * 1.04);transform:translate(-50%,-50%) translateZ(-460px);filter:blur(60px);opacity:.34;pointer-events:none}
+.cap{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:center;min-height:1.4em}
+.ctrl{display:flex;gap:8px;align-items:center;justify-content:center}
+.ghost{border:1px solid var(--ink);background:var(--white);border-radius:999px;padding:6px 14px;font-size:.82rem;cursor:pointer}
+.ghost:hover{background:var(--ink);color:var(--white)}
+
+/* the phone */
+.phone{width:var(--pw);aspect-ratio:9/19.2;border-radius:calc(var(--pw) * .155);padding:calc(var(--pw) * .032);background:linear-gradient(140deg,#4A4A4E 0%,#0B0B0C 22%,#0B0B0C 74%,#3A3A3E 100%);box-shadow:inset 0 0 0 1px #5A5A5E,inset 0 0 0 3px #0B0B0C,0 0 0 1px #000,0 60px 90px -40px rgba(0,0,0,.55),0 26px 40px -24px rgba(0,0,0,.42)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;background:linear-gradient(#3A3A3E,#0B0B0C);border-radius:2px}
+.phone::before{left:-3px;top:22%;height:8%;box-shadow:0 56px 0 #1A1A1C}
+.phone::after{right:-3px;top:28%;height:13%}
+.glass{position:relative;width:100%;height:100%;border-radius:calc(var(--pw) * .124);overflow:hidden;background:#000}
+.glass::after,.screen::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 26%)}
+.island{position:absolute;z-index:5;top:3.4%;left:50%;transform:translateX(-50%);width:30%;height:3.9%;border-radius:999px;background:#000}
+.statusbar{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:4.4% 8% 0;font-size:.74rem;font-weight:600;color:#fff;pointer-events:none}
+.post{position:relative;height:100%;overflow:hidden;background:#000;color:#fff}
+.post video,.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ad-meta{position:absolute;z-index:2;left:16px;right:64px;bottom:18px;display:flex;flex-direction:column;gap:4px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.ad-meta b{font-size:.86rem;font-weight:600}
+.ad-meta span{font-size:.74rem;opacity:.85}
+.ad-flag{position:absolute;z-index:2;top:48px;left:16px;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:3px 6px}
+.ad-flag.ai{left:auto;right:16px}
+.acts{position:absolute;z-index:4;right:12px;bottom:92px;display:flex;flex-direction:column;gap:16px;pointer-events:none}
+.acts svg{width:27px;height:27px;display:block;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 5px rgba(0,0,0,.6))}
+.shade{position:absolute;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none}
+
+/* the laptop: black, seen from the front */
+.laptop{width:var(--lw);display:flex;flex-direction:column;align-items:center}
+.lid{position:relative;width:86%;aspect-ratio:16/10.3;background:#060607;border-radius:calc(var(--lw) * .026) calc(var(--lw) * .026) 3px 3px;padding:1.9% 1.9% 2.3%;box-shadow:inset 0 0 0 1px #56565A,inset 0 0 0 2.5px #060607,0 54px 80px -38px rgba(0,0,0,.6)}
+.cam{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:11%;height:3.6%;background:#060607;border-radius:0 0 7px 7px}
+.cam::after{content:"";position:absolute;left:50%;top:38%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1D1D20;box-shadow:inset 0 0 0 1px #2E2E33}
+.screen{position:relative;width:100%;height:100%;border-radius:5px;overflow:hidden;background:#0B0B0C;color:#fff;display:flex;flex-direction:column;font-size:calc(var(--lw) * .0165)}
+.chrome{display:flex;align-items:center;gap:.45em;padding:.75em 1.2em;background:#18181A;border-bottom:1px solid #26262A;color:#8A8A90}
+.chrome i{width:.62em;height:.62em;border-radius:50%;background:#3A3A3F;display:block;flex:none}
+.chrome span{margin-left:.7em;flex:1;min-width:0;background:#0F0F11;border:1px solid #2A2A2E;border-radius:.45em;padding:.2em .8em;font-family:var(--mono);font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);background:#0B0B0C}
+.pv{position:relative;height:100%;aspect-ratio:4/5;min-height:0;background:#000;overflow:hidden}
+.pv .ad-flag{top:1em;right:1em;left:auto;font-size:.72em;padding:.3em .6em}
+.pi{display:flex;flex-direction:column;min-width:0;padding:0 6% 0 7%}
+.snav{display:flex;align-items:center;gap:1.5em;padding-top:1.5em;font-size:.84em;color:#9A9AA0}
+.snav b{color:#fff;font-weight:600;margin-right:auto;letter-spacing:-.01em}
+.cart{position:relative;display:flex}
+.cart svg{width:1.55em;height:1.55em;display:block;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cart em{position:absolute;top:-.6em;right:-.75em;min-width:1.55em;height:1.55em;border-radius:999px;background:#fff;color:#000;font-style:normal;font-size:.74em;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .38s cubic-bezier(.3,1.7,.5,1)}
+.screen.added .cart em{transform:scale(1)}
+.pbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.05em;padding-bottom:1.2em}
+.ptag{font-family:var(--mono);font-size:.74em;letter-spacing:.1em;text-transform:uppercase;color:#8A8A90}
+.ptitle{font-size:2.9em;font-weight:600;letter-spacing:-.045em;line-height:.98}
+.pi s{display:block;height:.42em;background:#232326;border-radius:2px}
+.pi s.w{width:62%}
+.opts{display:flex;gap:.6em}
+.opts i{width:2.4em;height:1.5em;border:1px solid #3A3A3F;border-radius:999px;display:block}
+.opts i.on{background:#fff;border-color:#fff}
+.buywrap{position:relative;align-self:flex-start;margin-top:.3em}
+.buy{display:block;min-width:9.4em;text-align:center;background:#fff;color:#000;font-weight:600;padding:.78em 1.7em;border-radius:999px;white-space:nowrap;transition:transform .12s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.screen.press .buy{transform:scale(.93)}
+.screen.added .buy{background:#0B0B0C;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.buywrap::after{content:"";position:absolute;left:62%;top:52%;width:1.8em;height:1.8em;margin:-.9em 0 0 -.9em;border-radius:50%;border:1.5px solid #fff;opacity:0;pointer-events:none}
+.screen.clicked .buywrap::after{animation:ring .6s ease-out}
+@keyframes ring{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(2.6)}}
+.cursor{position:absolute;z-index:8;left:62%;top:52%;width:1.35em;height:1.35em;transform:translate(calc(var(--lw) * .16),calc(var(--lw) * .1));opacity:0;transition:transform 1.15s cubic-bezier(.3,.7,.2,1),opacity .3s ease;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));pointer-events:none}
+.screen.go .cursor{transform:translate(0,0);opacity:1}
+.screen.leave .cursor{transform:translate(calc(var(--lw) * .09),calc(var(--lw) * -.05));opacity:0;transition:transform 1.5s cubic-bezier(.3,.7,.2,1),opacity .5s ease .9s}
+/* the laptop screen: one ad, full screen, the way a brand's homepage shows it */
+.hero2{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;color:#fff}
+.fgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,0) 46%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 24%)}
+.hnav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:1.7em;padding:1.3em 2em;font-size:.86em}
+.hnav b{font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-right:auto}
+.hnav span{opacity:.85}
+.hnav svg{width:1.5em;height:1.5em;display:block;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hcopy{position:absolute;left:2em;bottom:2em;width:29%;display:flex;flex-direction:column;gap:.9em;align-items:flex-start}
+.htag{font-family:var(--mono);font-size:.68em;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.hcopy b{font-size:2.05em;font-weight:600;letter-spacing:-.04em;line-height:1}
+.hbtn{background:#fff;color:#000;font-weight:600;font-size:.95em;padding:.7em 1.6em;border-radius:999px;white-space:nowrap}
+.hflags{position:absolute;right:1.4em;bottom:1.4em;display:flex;flex-direction:column;gap:.4em;align-items:flex-end}
+.hflags span{font-family:var(--mono);font-size:.58em;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:.3em .6em}
+.base{position:relative;width:100%;height:clamp(9px,calc(var(--lw) * .024),17px);background:linear-gradient(#5C5D61 0,#2B2B2E 12%,#161617 55%,#060607 100%);border-radius:2px 2px 16px 16px / 2px 2px 100% 100%;box-shadow:0 30px 34px -20px rgba(0,0,0,.55)}
+.base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:14%;height:36%;background:#0A0A0B;border-radius:0 0 8px 8px}
+
+/* why first three */
+.why{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media (min-width:860px){.why{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.why-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.why-copy p{color:var(--soft);font-size:1.08rem;max-width:32em}
+.why-copy p strong{color:var(--ink);font-weight:600}
+.clock{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.clock-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.clock-time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(3rem,8vw,6rem);font-weight:500;letter-spacing:-.05em;line-height:1}
+.beats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.beats li{display:flex;flex-direction:column;gap:8px;min-width:0}
+.beats i{display:block;position:relative;height:14px;border:1px solid var(--ink);overflow:hidden}
+.beats i b{position:absolute;inset:0 auto 0 0;width:100%;background:var(--ink)}
+.beats span{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.beats strong{font-size:.98rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+@media (prefers-reduced-motion:no-preference){
+  .beats li:nth-child(1) b{animation:beat1 4.6s linear infinite}
+  .beats li:nth-child(2) b{animation:beat2 4.6s linear infinite}
+  .beats li:nth-child(3) b{animation:beat3 4.6s linear infinite}
+  @keyframes beat1{0%{width:0}21.7%,92%{width:100%}100%{width:0}}
+  @keyframes beat2{0%,21.7%{width:0}43.4%,92%{width:100%}100%{width:0}}
+  @keyframes beat3{0%,43.4%{width:0}65.1%,92%{width:100%}100%{width:0}}
+}
+
+/* bands */
+.band{border-top:1px solid var(--ink)}
+.band .wrap{padding-block:clamp(48px,8vw,110px);display:flex;flex-direction:column;gap:clamp(26px,4vw,52px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.head p{max-width:32em;color:var(--soft);font-size:1.08rem}
+@media (min-width:860px){.head{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)}
+.piece{display:flex;flex-direction:column;gap:12px;min-width:0}
+.work.feat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.work.feat .cap h3{font-size:clamp(1rem,1.7vw,1.3rem)}
+@media (max-width:640px){.work.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.work.feat .piece:first-child{grid-column:auto}}
+.frame .spec{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:3px 6px}
+.snd{align-self:flex-start}
+.snd[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.frame{position:relative;aspect-ratio:9/16;max-width:100%;background:#000;overflow:hidden}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame .ai{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.55);color:#fff;padding:3px 6px}
+.piece .cap{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.piece .cap h3{font-size:clamp(.86rem,1.6vw,1.06rem)}
+@media (max-width:640px){
+  .work{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .piece:first-child{grid-column:1 / -1}
+}
+.note{font-size:.92rem;color:var(--soft);max-width:44em}
+
+/* offer: a one-time pack on the left, the monthly plans in a black block on the right */
+.offer{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--ink)}
+@media (min-width:940px){.offer{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+.plan{display:flex;flex-direction:column;gap:18px;min-width:0;padding:clamp(22px,2.8vw,36px) clamp(18px,2.4vw,32px) clamp(24px,3vw,38px)}
+.plan .what{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
+.amt{font-size:clamp(3.2rem,6.4vw,5.4rem);font-weight:600;letter-spacing:-.06em;line-height:.86;white-space:nowrap}
+.amt small{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;font-weight:400;color:var(--soft);margin-left:.7em}
+.terms{list-style:none;display:grid;grid-template-columns:minmax(0,1fr)}
+.terms li{border-top:1px solid var(--hair);padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.terms b{font-weight:600}
+.terms span{color:var(--soft);font-size:.95rem}
+.terms.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 32px}
+.mplan{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--ink);padding-top:22px}
+.mplan h3{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+.plan .pill{align-self:flex-start;margin-top:auto}
+.monthly{background:var(--ink);color:var(--white);display:flex;flex-direction:column;min-width:0}
+.mhead{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.8vw,36px) clamp(18px,2.4vw,32px);border-bottom:1px solid #2C2C2C}
+.mhead h3{font-size:clamp(1.5rem,2.8vw,2.3rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.mhead p{color:#B4B4B4;max-width:36em}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr);flex:1}
+.tiers .plan+.plan{border-top:1px solid #2C2C2C}
+@media (min-width:640px){
+  .tiers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tiers .plan+.plan{border-top:0;border-left:1px solid #2C2C2C}
+}
+.monthly .tag,.monthly .amt small{color:#9C9C9C}
+.monthly .terms li{border-color:#2C2C2C}
+.monthly .terms span{color:#B4B4B4}
+.monthly .pill{background:var(--white);color:var(--ink);border-color:var(--white)}
+.monthly .pill:hover{background:var(--ink);color:var(--white)}
+
+/* process: a real order, so it is numbered */
+.proc{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px 32px;counter-reset:n}
+.proc li{counter-increment:n;border-top:1px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.proc li::before{content:"0" counter(n);font-family:var(--mono);font-size:.78rem;color:var(--soft)}
+.proc p{color:var(--soft);font-size:.98rem}
+
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}
+.qa div{border-top:1px solid var(--hair);padding:18px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qa p{color:var(--soft);font-size:.98rem}
+
+/* closing section of the home page */
+.closer{background:var(--ink);color:var(--white)}
+.closer .wrap{align-items:flex-start}
+.closer h2{font-size:clamp(2.6rem,8.4vw,7.4rem);max-width:11em}
+.closer p{color:#B4B4B4;font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:30em}
+.closer .cta{justify-content:flex-start}
+.closer .pill{background:var(--white);color:var(--ink);border-color:var(--white)}
+.closer .pill:hover{background:var(--ink);color:var(--white)}
+.closer .pill.line{background:transparent;color:var(--white)}
+.closer .pill.line:hover{background:var(--white);color:var(--ink)}
+.closer+.start,.foot{border-top:0}
+
+/* the order page: its own screen, with the order summary beside the form */
+main.ordering>section:not(.start){display:none}
+.top .back{display:none}
+.top.ordering .nav a{display:none}
+.top.ordering .nav a.back{display:inline;color:var(--ink)}
+.start .wrap{padding-block:clamp(16px,3vw,40px) clamp(48px,7vw,96px)}
+.startgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.summary{--pw:132px;background:var(--ink);color:var(--white);padding:clamp(18px,2.6vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 22px;align-items:start;min-width:0;overflow:hidden}
+@media (min-width:940px){
+  .startgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .summary{--pw:clamp(176px,15.5vw,204px);grid-template-columns:minmax(0,1fr);position:sticky;top:20px}
+}
+.summary .tag{color:#9C9C9C}
+.shape{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:0}
+.shape .tag{align-self:flex-start}
+.demo{position:relative;flex:none}
+.demo .statusbar{font-size:calc(var(--pw) * .044)}
+.demo .ad-flag{top:14.2%;left:6%;font-size:calc(var(--pw) * .034);padding:.3em .6em}
+.demo .ad-flag.ai{left:auto;right:6%}
+/* the look and colour they pick restyle the storyboard */
+.demo{--acc:#FFFFFF;--acc-ink:#0A0A0A}
+.demo video{transition:filter .5s ease}
+.demo .bars i::after{background:var(--acc)}
+.demo .shop{background:var(--acc);color:var(--acc-ink)}
+.demo .b2 i:not(.ghost){background:var(--acc);color:var(--acc-ink)}
+.look-clean .b1 b{font-weight:500;letter-spacing:-.035em}
+.look-clean .b2 i:not(.ghost){background:rgba(0,0,0,.4);color:#fff;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.look-bold .b1 b{text-transform:uppercase;font-weight:700;font-size:calc(var(--pw) * .16);letter-spacing:-.04em}
+.look-bold .b2 i{rotate:-2deg;text-transform:uppercase}
+.look-bold video{filter:contrast(1.18) saturate(1.25)}
+.look-premium .b1 b{font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:calc(var(--pw) * .085);line-height:1.2}
+.look-premium .b2 i:not(.ghost){background:none;color:#fff;font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:.72em;padding:.35em 0;box-shadow:inset 0 -1.5px 0 var(--acc)}
+.look-premium video{filter:brightness(.76) contrast(1.12)}
+.look-premium .shop{border-radius:0;text-transform:uppercase;letter-spacing:.12em;font-size:calc(var(--pw) * .044)}
+.look-natural .b1 b{font-weight:500;letter-spacing:-.03em}
+.look-natural .b2 i{border-radius:999px}
+.look-natural .b2 i:not(.ghost){padding:.34em .8em}
+.look-natural video{filter:sepia(.3) saturate(1.1) brightness(1.04)}
+/* story bars along the top: one per part of the ad */
+.bars{position:absolute;z-index:4;top:10.6%;left:6%;right:6%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.bars i{display:block;height:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0);animation:bar1 6s linear infinite}
+.bars i:nth-child(2)::after{animation-name:bar2}
+.bars i:nth-child(3)::after{animation-name:bar3}
+@keyframes bar1{0%{transform:scaleX(0)}33%,99.9%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes bar2{0%,33%{transform:scaleX(0)}66%,99.9%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes bar3{0%,66%{transform:scaleX(0)}99.9%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.beat{position:absolute;z-index:3;color:#fff;opacity:0;pointer-events:none}
+/* part 1: the hook, their brand name in big type */
+.b1{left:7%;right:20%;bottom:9%;display:flex;flex-direction:column;gap:.5em;animation:beat1 6s cubic-bezier(.2,.7,.2,1) infinite;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.b1 span{font-family:var(--mono);font-size:calc(var(--pw) * .036);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.b1 b{font-size:calc(var(--pw) * .15);font-weight:600;letter-spacing:-.05em;line-height:.9;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.08em}
+@keyframes beat1{0%{opacity:0;transform:translateY(12%)}5%,29%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-6%)}}
+/* part 2: what customers love, one caption after another */
+.b2{left:7%;right:17%;bottom:10%;display:flex;flex-direction:column;align-items:flex-start;gap:.5em;font-size:calc(var(--pw) * .06);animation:beat2 6s linear infinite}
+.b2 i{font-style:normal;font-weight:600;letter-spacing:-.02em;line-height:1.14;max-width:100%;overflow-wrap:anywhere;background:#fff;color:#0A0A0A;padding:.32em .62em;opacity:0;animation:cap1 6s cubic-bezier(.2,.8,.2,1) infinite}
+.b2 i:nth-child(2){animation-name:cap2}
+.b2 i:nth-child(3){animation-name:cap3}
+.b2 i.ghost{background:rgba(255,255,255,.2);color:#fff}
+@keyframes beat2{0%,33%{opacity:0}34%,62%{opacity:1}66%,100%{opacity:0}}
+@keyframes cap1{0%,35%{opacity:0;transform:translateX(-14%)}39%,100%{opacity:1;transform:none}}
+@keyframes cap2{0%,42%{opacity:0;transform:translateX(-14%)}46%,100%{opacity:1;transform:none}}
+@keyframes cap3{0%,49%{opacity:0;transform:translateX(-14%)}53%,100%{opacity:1;transform:none}}
+/* part 3: the end card */
+.b3{inset:0;z-index:5;background:rgba(0,0,0,.68);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--pw) * .05);padding:0 10%;text-align:center;animation:beat3 6s ease infinite}
+.b3 b{font-size:calc(var(--pw) * .12);font-weight:600;letter-spacing:-.05em;line-height:.95;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.08em}
+.shop{background:#fff;color:#0A0A0A;font-size:calc(var(--pw) * .058);font-weight:600;padding:.6em 1.5em;border-radius:999px}
+.b3 small{font-family:var(--mono);font-size:calc(var(--pw) * .036);letter-spacing:.06em;opacity:.8;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes beat3{0%,66%{opacity:0}70%,95%{opacity:1}100%{opacity:0}}
+.demo .acts{right:5%;bottom:21%;gap:calc(var(--pw) * .05)}
+.demo .acts svg{width:calc(var(--pw) * .09);height:calc(var(--pw) * .09)}
+/* a light sweeps down the phone each time the brief changes */
+.scan{position:absolute;z-index:8;left:0;right:0;top:0;height:34%;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.22) 80%,rgba(255,255,255,.75) 98%,rgba(255,255,255,0));transform:translateY(-110%);pointer-events:none;opacity:0}
+.demo.live .scan{animation:scan .85s cubic-bezier(.3,.6,.3,1)}
+@keyframes scan{0%{transform:translateY(-110%);opacity:1}100%{transform:translateY(310%);opacity:0}}
+.brief{display:flex;flex-direction:column;gap:12px;min-width:0;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em}
+.bhead{display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.1em;color:#9C9C9C}
+.bhead span:last-child{color:var(--white)}
+.bbar{height:3px;background:#2C2C2C;overflow:hidden}
+.bbar i{display:block;height:100%;width:0;background:var(--white);transition:width .5s cubic-bezier(.3,.7,.2,1)}
+.blist{list-style:none;display:flex;flex-direction:column}
+.blist li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid #242424;color:#8E8E8E}
+.blist li>i{width:7px;height:7px;border-radius:50%;border:1px solid #6A6A6A;display:block;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.blist li>span{text-transform:uppercase;letter-spacing:.1em}
+.blist li>b{font-weight:400;text-align:right;color:#6E6E6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.blist li.on{color:#CFCFCF}
+.blist li.on>i{background:var(--white);border-color:var(--white);box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.blist li.on>b{color:var(--white)}
+.blist small{font-size:1em;color:#9C9C9C}
+.blist em{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.6em;vertical-align:-.05em;background:var(--dot,transparent)}
+.blist li>b>span{text-transform:none;letter-spacing:.04em}
+.bnote{font-family:var(--display);font-size:.84rem;letter-spacing:0;color:#8E8E8E;line-height:1.4}
+@media (max-width:939px){
+  .blist li[data-k="style"],.blist li[data-k="look"],.blist li[data-k="color"],.blist li[data-k="love"],.blist li[data-k="files"],.bnote{display:none}
+  .blist li{grid-template-columns:auto minmax(0,1fr);gap:2px 10px}
+  .blist li>b{grid-column:2;text-align:left}
+  .bhead{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.demo.live .scan,.bars i::after,.b2,.b2 i,.b3{animation:none}.b1{animation:none;opacity:1}}
+.formside{display:flex;flex-direction:column;gap:22px;min-width:0}
+.formside h1{font-size:clamp(2.2rem,5vw,4.2rem);font-weight:600;letter-spacing:-.05em;line-height:.95}
+.formside>p{color:var(--soft);max-width:34em}
+
+/* order form */
+.order{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 24px;max-width:880px}
+@media (min-width:700px){.order{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.order .wide{grid-column:1 / -1}}
+.lab{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:8px}
+.lab i{font-style:normal;text-transform:none;letter-spacing:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;min-width:0}
+.pick.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
+.pick label{position:relative;display:block;cursor:pointer;min-width:0}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick label>span{display:flex;flex-direction:column;gap:2px;height:100%;border:1px solid var(--mid);padding:14px 16px;color:var(--soft);font-size:.95rem}
+.pick label>span b{color:var(--ink);font-weight:600;font-size:1.0625rem}
+.pick input:checked+span{border-color:var(--ink);background:var(--ink);color:#C9C9C9}
+.pick input:checked+span b{color:var(--white)}
+.pick input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.f{display:flex;flex-direction:column;min-width:0}
+.f input,.f textarea{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--mid);border-radius:0;padding:13px 14px;width:100%;min-width:0;appearance:none;-webkit-appearance:none}
+.f textarea{resize:vertical;min-height:104px;display:block}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.f [aria-invalid="true"]{border-color:#B3261E;box-shadow:inset 0 0 0 1px #B3261E}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.styles label{position:relative;display:block;cursor:pointer;min-width:0}
+.styles input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.card{display:flex;flex-direction:column;height:100%;border:1px solid var(--mid);background:var(--white)}
+.clip{position:relative;display:block;aspect-ratio:4/5;background:#000;overflow:hidden}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.clip em{position:absolute;right:6px;top:6px;font-family:var(--mono);font-style:normal;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:2px 5px}
+.clip.none{display:grid;place-items:center;background:var(--wash);color:var(--mid);font-size:3rem;font-weight:600}
+.txt{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px;font-size:.86rem;line-height:1.35;color:var(--soft);flex:1}
+.txt b{color:var(--ink);font-size:.98rem;font-weight:600}
+.styles input:checked+.card{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.styles input:checked+.card .txt{background:var(--ink);color:#C9C9C9}
+.styles input:checked+.card .txt b{color:var(--white)}
+.styles input:focus-visible+.card{outline:2px solid var(--ink);outline-offset:4px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.swatches label{position:relative;cursor:pointer}
+.swatches input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.swatches label>span{display:block;width:38px;height:38px;border-radius:50%;border:1px solid var(--mid);background:var(--c,var(--white))}
+.swatches .any>span{width:auto;height:38px;border-radius:999px;padding:0 16px;display:grid;place-items:center;font-size:.92rem}
+.swatches input:checked+span{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--ink)}
+.swatches input[type=radio]:focus-visible+span{outline:2px solid var(--ink);outline-offset:5px}
+.swatches .custom{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--soft)}
+.swatches input[type=color]{width:38px;height:38px;padding:0;border:1px solid var(--mid);border-radius:50%;background:none;cursor:pointer;overflow:hidden;-webkit-appearance:none;appearance:none}
+.swatches input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.swatches input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.swatches .custom.on{color:var(--ink)}
+.swatches .custom.on input{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chips span{display:block;border:1px solid var(--mid);border-radius:999px;padding:8px 16px;font-size:.95rem}
+.chips input:checked+span{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.chips input:disabled+span{opacity:.38}
+.chips input:disabled{cursor:not-allowed}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.drop{position:relative;border:1px dashed var(--ink);padding:20px 22px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.drop.over{background:var(--wash)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop b{font-weight:600}
+.drop>span{color:var(--soft);font-size:.92rem}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drop.has .thumbs{margin-top:12px}
+.thumbs img{width:60px;height:60px;object-fit:cover;border:1px solid var(--hair);display:block}
+.nextrow{border-top:1px solid var(--hair);padding-top:20px}
+.nextrow ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 24px}
+.nextrow li{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:.95rem;color:var(--soft)}
+.nextrow li::before{content:counter(s);font-family:var(--mono);font-size:.72rem;width:1.9em;height:1.9em;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.fine{font-size:.94rem;color:var(--soft)}
+.err{color:#B3261E;font-size:.95rem}
+.sent{border:1px solid var(--ink);padding:clamp(20px,3vw,36px);max-width:880px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.sent h3{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.alt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid var(--hair);padding-top:20px;max-width:880px}
+.addr{font-weight:600;overflow-wrap:anywhere;user-select:all}
+.foot .wrap{padding-block:22px 34px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--hair);font-size:.85rem;color:var(--soft)}
+
+/* ===== order screen, studio layout. Colours come from variables: light by default, "night" is the black version ===== */
+.start,.top.ordering{--bg:#ECECE9;--panel:#FFFFFF;--panel2:#F7F7F5;--line:#D8D8D4;--line2:#A9A9A4;--text:#0A0A0A;--muted:#63635F;--faint:#8F8F8A;--sel:#0A0A0A;--sel-text:#FFFFFF;--sel-muted:#C9C9C9;--err:#B3261E;--halo:.5}
+.start.night,.top.ordering.night{--bg:#0A0A0A;--panel:#131313;--panel2:#181818;--line:#2A2A2A;--line2:#5A5A5A;--text:#FFFFFF;--muted:#9A9A9A;--faint:#5E5E5E;--sel:#FFFFFF;--sel-text:#0A0A0A;--sel-muted:#4A4A4A;--err:#FF8A8A;--halo:.2}
+.top.ordering{background:var(--bg);color:var(--text)}
+.top.ordering .mark,.top.ordering .nav a.back{color:var(--text)}
+.start{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:clip}
+@media (max-width:939px){.start .summary{margin-bottom:14px}}
+.start .wrap{padding-block:clamp(8px,2vw,22px) clamp(56px,8vw,110px)}
+.start .startgrid{gap:clamp(28px,5vw,84px)}
+.start .summary{--acc:#FFFFFF;--pw:156px;position:relative;background:none;padding:0;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:14px;grid-template-columns:none;color:var(--text)}
+@media (min-width:940px){
+  .start .startgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .start .summary{--pw:clamp(150px,min(21vw,calc((100vh - 350px) * .469)),300px);position:sticky;top:18px}
+}
+.halo{position:absolute;left:50%;top:calc(var(--pw) * 1.2);width:calc(var(--pw) * 2.7);height:calc(var(--pw) * 2.7);transform:translate(-50%,-50%);border-radius:50%;background:var(--acc);opacity:var(--halo);filter:blur(calc(var(--pw) * .34));pointer-events:none;transition:background .6s ease}
+.livetag{position:relative;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+.livetag i{width:7px;height:7px;border-radius:50%;background:var(--text);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.start .demo.live{animation:bump .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.ticker{position:relative;font-family:var(--mono);font-size:.8rem;letter-spacing:.05em;color:var(--text);min-height:1.5em;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ticker.flash{animation:tick .9s ease}
+@keyframes tick{0%{opacity:0;transform:translateY(8px)}30%{opacity:1;transform:none}}
+.start .brief{position:relative;width:100%;max-width:440px;gap:10px}
+.start .bhead{color:var(--text);text-transform:none;letter-spacing:.04em;flex-direction:row}
+.start .bhead span:last-child{color:var(--text)}
+.start .bhead small{color:var(--muted);font-size:1em}
+.start .bbar{background:var(--line)}
+.start .bbar i{background:var(--text)}
+.blist.tags{flex-direction:row;flex-wrap:wrap;gap:6px;justify-content:center}
+.blist.tags li{display:inline-flex;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:.66rem;color:var(--muted);transition:border-color .3s ease,color .3s ease}
+.blist.tags li>i{border-color:var(--line2)}
+.blist.tags li.on{border-color:var(--text);color:var(--text)}
+.blist.tags li.on>i{background:var(--text);border-color:var(--text);box-shadow:none}
+.blist.tags li>b{display:none}
+.start .bnote{text-align:center;color:var(--muted)}
+@media (max-width:939px){.start .bnote{display:none}.blist.tags li[data-k]{display:inline-flex}}
+@media (min-width:940px) and (max-height:700px){.start .bnote,.livetag{display:none}.start .summary{--pw:clamp(150px,min(21vw,calc((100vh - 270px) * .469)),300px);gap:10px}}
+@media (prefers-reduced-motion:reduce){.livetag i,.start .demo.live,.ticker.flash{animation:none}}
+
+.fhead{display:flex;flex-direction:column;gap:14px;padding-bottom:8px}
+.start .formside{gap:14px}
+.start .formside h1{font-size:clamp(2.6rem,5.2vw,4.8rem)}
+.start .fhead p{color:var(--muted);font-size:clamp(1.02rem,1.4vw,1.18rem);max-width:32em}
+.start .tag{color:var(--muted)}
+.start .order{display:flex;flex-direction:column;gap:0;max-width:none}
+.step{border-top:1px solid var(--line);padding:26px 0 32px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.step.last{gap:22px}
+.sh{display:flex;align-items:baseline;gap:14px}
+.sh>span{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--faint)}
+.sh h3{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.sh em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hint{color:var(--muted);max-width:34em;margin-top:-6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:620px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.start .lab{color:var(--muted)}
+.start .f input,.start .f textarea{background:var(--panel);border:1px solid var(--line2);border-radius:2px;color:var(--text);padding:16px;font-size:1.05rem;line-height:1.5;transition:border-color .2s ease,background .2s ease}
+.start .f textarea{min-height:132px}
+.start .f input::placeholder,.start .f textarea::placeholder{color:var(--faint);font-style:italic}
+.start .f input:hover,.start .f textarea:hover{border-color:var(--text)}
+.start .f input:focus,.start .f textarea:focus{background:var(--panel2);border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);outline:none}
+.start .f [aria-invalid="true"]{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+.start .err{color:var(--err)}
+.start .pick label>span{background:var(--panel);border-color:var(--line2);color:var(--muted);padding:16px 18px;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.start .pick label>span b{color:var(--text)}
+.start .pick label:hover>span{border-color:var(--text)}
+.start .pick input:checked+span{background:var(--sel);border-color:var(--sel);color:var(--sel-muted)}
+.start .pick input:checked+span b{color:var(--sel-text)}
+.start .card{background:var(--panel);border-color:var(--line2);transition:border-color .2s ease,box-shadow .2s ease}
+.start .styles label:hover .card{border-color:var(--text)}
+.start .txt{color:var(--muted)}
+.start .txt b{color:var(--text)}
+.start .clip.none{background:var(--panel2);color:var(--line2)}
+.start .styles input:checked+.card{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
+.start .styles input:checked+.card .txt{background:var(--sel);color:var(--sel-muted)}
+.start .styles input:checked+.card .txt b{color:var(--sel-text)}
+.start .swatches label>span{border-color:var(--line2)}
+.start .swatches .any>span{background:var(--panel);color:var(--text)}
+.start .swatches input:checked+span,.start .swatches .custom.on input{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text)}
+.start .swatches .custom{color:var(--muted)}
+.start .swatches .custom.on{color:var(--text)}
+.start .swatches input[type=color]{border-color:var(--line2)}
+.start .pick input:focus-visible+span,.start .styles input:focus-visible+.card,.start .swatches input[type=radio]:focus-visible+span{outline-color:var(--text)}
+.start .drop{border-color:var(--line2);background:var(--panel);padding:26px;transition:background .2s ease,border-color .2s ease}
+.start .drop:hover,.start .drop.over{background:var(--panel2);border-color:var(--text)}
+.start .drop>span{color:var(--muted)}
+.start .thumbs img{border-color:var(--line)}
+.start .send .pill{background:var(--sel);color:var(--sel-text);border-color:var(--sel);font-size:1.08rem;padding:15px 30px}
+.start .send .pill:hover{background:var(--bg);color:var(--text)}
+.start .fine{color:var(--muted)}
+.start .nextrow{border-color:var(--line)}
+.start .nextrow li{color:var(--muted)}
+.start .nextrow li::before{border-color:var(--text);color:var(--text)}
+.start .sent{border-color:var(--text);background:var(--panel);max-width:none;margin-top:10px}
+.start .sent .pill{background:var(--sel);color:var(--sel-text);border-color:var(--sel)}
+.start .sent .pill:hover{background:var(--panel);color:var(--text)}
+.start .sent .pill.line{background:transparent;color:var(--text);border-color:var(--text)}
+.start .sent .pill.line:hover{background:var(--sel);color:var(--sel-text)}
+.start .alt{border-color:var(--line);max-width:none}
+.start .ghost{background:transparent;color:var(--text);border-color:var(--text)}
+.start .ghost:hover{background:var(--sel);color:var(--sel-text)}
+
+/* step 05: four sentences to finish. Each has its own box so it is obvious where to type */
+.says{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.say{display:flex;flex-direction:column;gap:8px;min-width:0}
+.say>span{font-size:1.12rem;font-weight:600;letter-spacing:-.025em;color:var(--text)}
+.say>span small{font-family:var(--mono);font-size:.64rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:.8em}
+.say input{font:inherit;font-size:1.05rem;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:2px;padding:15px 16px;width:100%;min-width:0;appearance:none;-webkit-appearance:none;transition:border-color .2s ease,background .2s ease}
+.say input::placeholder{color:var(--faint);font-style:italic}
+.say input:hover{border-color:var(--text)}
+.say input:focus{background:var(--panel2);border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);outline:none}
+.starters{display:flex;flex-direction:column;gap:10px}
+.starters>span{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
+.slist{display:flex;flex-wrap:wrap;gap:8px}
+.starter{font:inherit;font-size:.95rem;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.starter:hover,.starter:focus-visible{background:var(--sel);color:var(--sel-text);border-color:var(--sel);outline:none}
+/* the offer line on the phone's end card */
+.b3 em{font-style:normal;font-size:calc(var(--pw) * .05);font-weight:500;letter-spacing:-.01em;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+.b3 em:empty{display:none}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">First Three Studios<sup>PREVIEW</sup></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#work">Work</a>
+      <a href="#offer">Offer</a>
+      <a href="#process">Process</a>
+      <a class="pill" href="#start">Get started</a>
+      <a class="back" href="#top">&larr; Back to the site</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <h1>Video ads for your products.</h1>
+      <p class="lede">First Three Studios makes short video ads for online brands, ready for Reels, TikTok, Shorts and your own store.</p>
+
+      <div class="stage" id="stage" role="img" aria-label="Three phones each play a sample video ad and turn like a carousel. Then they trade places with a laptop that plays an ad full screen on a brand website.">
+        <div class="orbit" id="orbit">
+          <canvas class="glow" id="glow" width="36" height="64" aria-hidden="true"></canvas>
+
+          <div class="dev laptop" id="dev-l">
+            <div class="lid">
+              <div class="cam"></div>
+              <div class="screen" id="lap-screen">
+                <div class="chrome"><i></i><i></i><i></i><span>yourbrand.com</span></div>
+                <div class="hero2">
+                  <video class="fgv" id="lap-video" muted loop playsinline preload="metadata" poster="clips/roadwide.jpg" src="clips/roadwide.mp4"></video>
+                  <div class="hshade"></div>
+                  <div class="hnav"><b>Your brand</b><span>New</span><span>Shop</span><span>About</span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div>
+                  <div class="hcopy"><span class="htag">New arrival</span><b>Made for the mornings no one sees.</b><span class="hbtn">Shop now</span></div>
+                  <div class="hflags"><span>Spec ad</span><span>AI-generated</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="base"></div>
+          </div>
+
+          <div class="dev phone" data-ad="dunk">
+            <div class="glass">
+              <div class="island"></div>
+              <div class="statusbar"><span>3:00</span><span>5G</span></div>
+              <article class="post">
+                <video muted loop playsinline preload="auto" poster="clips/dunk.jpg" src="clips/dunk.mp4"></video>
+                <span class="ad-flag">Spec ad</span>
+                <div class="ad-meta"><b>Spec film 04</b><span>Sneaker · not a client</span></div>
+              </article>
+              <div class="acts">
+                <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>
+              </div>
+              <div class="shade"></div>
+            </div>
+          </div>
+          <div class="dev phone" data-ad="chrome">
+            <div class="glass">
+              <div class="island"></div>
+              <div class="statusbar"><span>3:00</span><span>5G</span></div>
+              <article class="post">
+                <video muted loop playsinline preload="auto" poster="clips/chrome.jpg" src="clips/chrome.mp4"></video>
+                <span class="ad-flag">Spec ad</span>
+                <div class="ad-meta"><b>Spec film 02</b><span>Fragrance · not a client</span></div>
+              </article>
+              <div class="acts">
+                <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>
+              </div>
+              <div class="shade"></div>
+            </div>
+          </div>
+          <div class="dev phone" data-ad="razz">
+            <div class="glass">
+              <div class="island"></div>
+              <div class="statusbar"><span>3:00</span><span>5G</span></div>
+              <article class="post">
+                <video muted loop playsinline preload="auto" poster="clips/razz.jpg" src="clips/razz.mp4"></video>
+                <span class="ad-flag">Spec ad</span>
+                <div class="ad-meta"><b>Spec film 03</b><span>Drink · not a client</span></div>
+              </article>
+              <div class="acts">
+                <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>
+              </div>
+              <div class="shade"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="cap" id="cap">Spec film 04 · Sneaker · in a feed</p>
+      <div class="ctrl">
+        <button class="ghost" type="button" id="feed-pause">Pause</button>
+        <button class="ghost" type="button" id="feed-next">Next</button>
+      </div>
+      <div class="cta">
+        <a class="pill" href="#work">See the work</a>
+        <a class="pill line" href="#offer">3 ads for $300 USD</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="why">
+    <div class="wrap">
+      <div class="why">
+        <div class="why-copy">
+          <span class="tag">Why First Three</span>
+          <h2>The first three seconds decide the rest.</h2>
+          <p>Someone scrolling gives an ad a moment. If the opening holds them, they watch. If it does not, the rest of the ad is never seen.</p>
+          <p><strong>So we build those three seconds first.</strong> The opening shot, the movement, the first thing the eye lands on. Then we build the rest of the ad around them.</p>
+        </div>
+        <div class="clock">
+          <div class="clock-row"><span class="tag">The opening of every ad</span><span class="clock-time">0:03</span></div>
+          <ol class="beats">
+            <li><i><b></b></i><span>Second 1</span><strong>Stop the scroll</strong></li>
+            <li><i><b></b></i><span>Second 2</span><strong>Show the product</strong></li>
+            <li><i><b></b></i><span>Second 3</span><strong>Make them keep watching</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Sample ads. Built to stop the scroll.</h2>
+        <p>Every ad is vertical, made for Reels, TikTok and Shorts, and built around its opening seconds.</p>
+      </div>
+      <div class="work feat">
+        <article class="piece">
+          <div class="frame"><video muted loop playsinline preload="none" poster="clips/road.jpg" src="clips/road.mp4"></video><span class="ai">AI-generated</span><span class="spec">Spec ad</span></div>
+          <div class="cap"><h3>Nobody's watching</h3><span class="tag">Spec film 01 · 15 s</span></div>
+          <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
+        </article>
+        <article class="piece">
+          <div class="frame"><video muted loop playsinline preload="none" poster="clips/chrome.jpg" src="clips/chrome.mp4"></video><span class="spec">Spec ad</span></div>
+          <div class="cap"><h3>Liquid chrome</h3><span class="tag">Spec film 02 · 15 s</span></div>
+          <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
+        </article>
+        <article class="piece">
+          <div class="frame"><video muted loop playsinline preload="none" poster="clips/razz.jpg" src="clips/razz.mp4"></video><span class="spec">Spec ad</span></div>
+          <div class="cap"><h3>Raspberry sky</h3><span class="tag">Spec film 03 · 7 s</span></div>
+          <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
+        </article>
+        <article class="piece">
+          <div class="frame"><video muted loop playsinline preload="none" poster="clips/dunk.jpg" src="clips/dunk.mp4"></video><span class="spec">Spec ad</span></div>
+          <div class="cap"><h3>Red and silver</h3><span class="tag">Spec film 04 · 15 s</span></div>
+          <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
+        </article>
+      </div>
+      <p class="note">These four films are spec ads, made to show what we can do. They were not made for, paid for or approved by Nike, Jean Paul Gaultier, Bacardi or any other brand. The runner in the first film is AI-generated.</p>
+      <div class="work">
+        <article class="piece">
+          <div class="frame"><video muted loop playsinline preload="none" poster="clips/athlete.jpg" src="clips/athlete.mp4"></video><span class="ai">AI-generated</span></div>
+          <div class="cap"><h3>Lifestyle</h3><span class="tag">Short clip</span></div>
+        </article>
+        <article class="piece">
+          <div class="frame"><video muted loop playsinline preload="none" poster="clips/shoe.jpg" src="clips/shoe.mp4"></video></div>
+          <div class="cap"><h3>Product showcase</h3><span class="tag">Short clip</span></div>
+        </article>
+        <article class="piece">
+          <div class="frame"><video muted loop playsinline preload="none" poster="clips/shaker.jpg" src="clips/shaker.mp4"></video></div>
+          <div class="cap"><h3>Product showcase</h3><span class="tag">Short clip</span></div>
+        </article>
+      </div>
+      <p class="note">The short clips are for made-up brands, made with AI video tools.</p>
+    </div>
+  </section>
+
+  <section class="band" id="offer">
+    <div class="wrap">
+      <div class="head">
+        <h2>Start with three ads. Then get new ones every month.</h2>
+        <p>Ads wear out. People stop noticing one they have seen too many times, so a brand that advertises keeps needing new ones. Try a pack first, or hand the whole job over.</p>
+      </div>
+      <div class="offer">
+        <div class="plan">
+          <span class="tag">Starter pack · one time</span>
+          <p class="what">3 ads</p>
+          <p class="amt">$300<small>USD</small></p>
+          <ul class="terms">
+            <li><b>10 to 20 seconds each</b><span>Vertical, ready to upload</span></li>
+            <li><b>Delivered in 5 days</b><span>From the day you order</span></li>
+            <li><b>One round of changes</b><span>Included in the price</span></li>
+            <li><b>Half to start</b><span>Half when you are happy with the ads</span></li>
+          </ul>
+          <a class="pill" href="#start" data-plan="0">Get your 3 ads</a>
+        </div>
+        <div class="monthly">
+          <div class="mhead">
+            <span class="tag">Monthly</span>
+            <h3>New ads every month. Off your hands.</h3>
+            <p>You send the product once. Fresh ads arrive every month, ready to upload, so you never run the same tired ad for too long.</p>
+          </div>
+          <div class="tiers">
+            <div class="plan">
+              <p class="what">4 ads a month</p>
+              <p class="amt">$400<small>USD / month</small></p>
+              <ul class="terms">
+                <li><b>4 new ads every month</b><span>10 to 20 seconds each, vertical</span></li>
+                <li><b>One round of changes</b><span>On every set of ads, every month</span></li>
+                <li><b>Cancel any time</b><span>No contract, billed once a month</span></li>
+              </ul>
+              <a class="pill" href="#start" data-plan="1">Start with 4 a month</a>
+            </div>
+            <div class="plan">
+              <p class="what">8 ads a month</p>
+              <p class="amt">$750<small>USD / month</small></p>
+              <ul class="terms">
+                <li><b>8 new ads every month</b><span>10 to 20 seconds each, vertical</span></li>
+                <li><b>One round of changes</b><span>On every set of ads, every month</span></li>
+                <li><b>Cancel any time</b><span>No contract, billed once a month</span></li>
+              </ul>
+              <a class="pill" href="#start" data-plan="2">Start with 8 a month</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="process">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it works.</h2>
+        <p>Four steps, from your order to finished ads.</p>
+      </div>
+      <ol class="proc">
+        <li><h3>You fill in the brief</h3><p>Pick a plan, paste a link to your product and choose a style. It takes about two minutes.</p></li>
+        <li><h3>You pay half to start</h3><p>Secure checkout, right after the brief. Work starts the same day. If we cannot make strong ads for your product, you get a full refund.</p></li>
+        <li><h3>Your ads arrive in 5 days</h3><p>You watch them with our name stamped across the video, and ask for any changes you want. One round of changes is included.</p></li>
+        <li><h3>You pay the rest and get the files</h3><p>Once you are happy, you pay the second half and get the clean files, with full rights to use them anywhere.</p></li>
+      </ol>
+      <div class="mplan">
+        <h3>On a monthly plan</h3>
+        <ul class="terms row">
+          <li><b>You set up once</b><span>Send your products and logo at the start. You never have to send them again, only new products when you add them.</span></li>
+          <li><b>One quick question a month</b><span>We ask what you want to push: a product, a sale, a launch. If you would rather not choose, we pick from your store.</span></li>
+          <li><b>Ads arrive on a schedule</b><span>4 a month arrive together in the first week. 8 a month arrive as two sets of 4, two weeks apart.</span></li>
+          <li><b>Changes every month</b><span>One round of changes is included on every set of ads, every month.</span></li>
+        </ul>
+        <p class="note">You are billed on the same day each month. Cancel any time and you are not charged again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="answers">
+    <div class="wrap">
+      <div class="head">
+        <h2>Common questions.</h2>
+        <p>What you should know before you order.</p>
+      </div>
+      <div class="qa">
+        <div><h3>What do you need from me?</h3><p>A link to your product. Photos and your logo help, but you do not need them to start.</p></div>
+        <div><h3>How fast will I get my ads?</h3><p>A starter pack arrives 5 days after you pay the first half. Monthly ads arrive in the first week of each month.</p></div>
+        <div><h3>What if I want changes?</h3><p>One round of changes is included on every set of ads. Send one list and we fix everything on it.</p></div>
+        <div><h3>What if I do not like the ads?</h3><p>You only pay the second half when you are happy with them. The first half is not refunded once work has started.</p></div>
+        <div><h3>Can I use the ads anywhere?</h3><p>Yes. Once they are paid for, you can run them on any platform for as long as you like, with no extra fees.</p></div>
+        <div><h3>Can I cancel a monthly plan?</h3><p>Any time. You are not charged again, and you keep every ad already delivered.</p></div>
+        <div><h3>What products do you work with?</h3><p>Physical products sold online. If we cannot make strong ads for yours, we tell you within one business day and refund you in full.</p></div>
+        <div><h3>Are the ads made with AI?</h3><p>Yes. Every ad is made with AI video tools and checked by a person before you see it. Any AI-made person in an ad is labelled.</p></div>
+        <div><h3>Is there anything you will not put in an ad?</h3><p>Fake customer reviews, invented testimonials, and health claims you cannot prove.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band closer" id="contact">
+    <div class="wrap">
+      <h2>Your product. Three ads. Five days.</h2>
+      <p>Fill in a short brief, pay half to start, and your ads arrive within five days.</p>
+      <div class="cta"><a class="pill" href="#start">Get started</a><a class="pill line" href="#offer">See the plans</a></div>
+    </div>
+  </section>
+
+  <section class="start" id="start" hidden>
+    <div class="wrap startgrid">
+      <aside class="summary">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="livetag"><i></i>Live preview</div>
+          <div class="phone demo" id="demo">
+            <div class="glass">
+              <div class="island"></div>
+              <div class="statusbar"><span>3:00</span><span>5G</span></div>
+              <article class="post">
+                <video id="demo-video" muted loop playsinline preload="metadata" poster="clips/shoe.jpg" src="clips/shoe.mp4"></video>
+                <span class="ad-flag">Sponsored</span>
+                <span class="ad-flag ai" id="demo-ai" hidden>AI-generated</span>
+                <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="beat b1"><span>New from</span><b id="demo-brand">Your brand</b></div>
+                <div class="beat b2" id="demo-points"></div>
+                <div class="beat b3"><b id="demo-brand2">Your brand</b><em id="demo-offer"></em><span class="shop">Shop now</span><small id="demo-site">yourstore.com</small></div>
+              </article>
+              <div class="acts">
+                <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>
+              </div>
+              <div class="scan"></div>
+            </div>
+          </div>
+        <p class="ticker" id="demo-tick" aria-live="polite">A rough sketch. It changes as you choose.</p>
+        <div class="brief">
+          <div class="bhead"><span><span id="sum-name">Starter pack</span> · <span id="sum-amt">$300</span> <small id="sum-unit">USD · one time</small></span><span id="brief-pct">0% ready</span></div>
+          <div class="bbar"><i id="brief-bar"></i></div>
+          <ul class="blist tags">
+            <li data-k="brand"><i></i><span>Brand</span><b id="b-brand" hidden></b></li>
+            <li data-k="link"><i></i><span>Product</span><b id="b-link" hidden></b></li>
+            <li data-k="style"><i></i><span>Shot</span><b id="b-style" hidden></b></li>
+            <li data-k="look"><i></i><span>Look</span><b id="b-look" hidden></b></li>
+            <li data-k="color"><i></i><span>Colour</span><b hidden><em id="b-dot"></em><span id="b-color"></span></b></li>
+            <li data-k="love"><i></i><span>Your words</span><b id="b-love" hidden></b></li>
+            <li data-k="files"><i></i><span>Photos</span><b id="b-files" hidden></b></li>
+          </ul>
+          <p class="bnote">A sketch with sample footage, not your finished ad. Your real ads are made around your own product.</p>
+        </div>
+      </aside>
+      <div class="formside">
+        <div class="fhead">
+          <span class="tag">Start your order</span>
+          <h1>Style your brief.</h1>
+          <p>This is where you put your own stamp on your ads. Pick what you like and the phone sketches a rough idea as you go. Your finished ads will not look exactly like this: we build them from scratch around your product.</p>
+        </div>
+      <form class="order" id="order" novalidate>
+        <div class="step" role="radiogroup" aria-labelledby="plan-lab">
+          <div class="sh"><span>01</span><h3 id="plan-lab">Choose your plan</h3></div>
+          <div class="pick">
+            <label><input type="radio" name="plan" value="Starter pack: 3 ads for $300 USD, one time" checked><span><b>Starter pack</b>3 ads · $300 one time</span></label>
+            <label><input type="radio" name="plan" value="Monthly: 4 ads a month for $400 USD"><span><b>4 ads a month</b>$400 a month</span></label>
+            <label><input type="radio" name="plan" value="Monthly: 8 ads a month for $750 USD"><span><b>8 ads a month</b>$750 a month</span></label>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sh"><span>02</span><h3>Your details</h3></div>
+          <div class="two">
+            <label class="f"><span class="lab">Your name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="f"><span class="lab">Work email</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+            <label class="f"><span class="lab">Brand name</span><input type="text" name="brand" autocomplete="organization" required></label>
+            <label class="f"><span class="lab">Link to your product</span><input type="text" name="link" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="Example: yourstore.com/product" required></label>
+          </div>
+        </div>
+        <div class="step" role="radiogroup" aria-labelledby="style-lab">
+          <div class="sh"><span>03</span><h3 id="style-lab">Pick the shot you like</h3><em>Optional</em></div>
+          <div class="styles">
+            <label><input type="radio" name="style" value="close" data-label="Product close-up"><span class="card"><span class="clip"><video muted loop playsinline preload="metadata" poster="clips/shoe.jpg" src="clips/shoe.mp4"></video></span><span class="txt"><b>Product close-up</b>The product alone, lit like a studio shot</span></span></label>
+            <label><input type="radio" name="style" value="action" data-label="Product in action"><span class="card"><span class="clip"><video muted loop playsinline preload="metadata" poster="clips/shaker.jpg" src="clips/shaker.mp4"></video></span><span class="txt"><b>Product in action</b>Pouring, splashing, moving</span></span></label>
+            <label><input type="radio" name="style" value="person" data-label="Person using it"><span class="card"><span class="clip"><video muted loop playsinline preload="metadata" poster="clips/athlete.jpg" src="clips/athlete.mp4"></video><em>AI-generated</em></span><span class="txt"><b>Person using it</b>Someone with your product in hand</span></span></label>
+            <label><input type="radio" name="style" value="any" data-label="We choose" checked><span class="card"><span class="clip none">?</span><span class="txt"><b>Not sure</b>We pick what suits your product</span></span></label>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sh"><span>04</span><h3 id="look-lab">Pick a look and your colour</h3><em>Optional</em></div>
+          <div role="radiogroup" aria-labelledby="look-lab">
+          <div class="pick four">
+            <label><input type="radio" name="look" value="clean" data-label="Clean"><span><b>Clean</b>Simple, calm, lots of space</span></label>
+            <label><input type="radio" name="look" value="bold" data-label="Bold"><span><b>Bold</b>Big type, loud, high energy</span></label>
+            <label><input type="radio" name="look" value="premium" data-label="Premium"><span><b>Premium</b>Dark, slow, expensive feel</span></label>
+            <label><input type="radio" name="look" value="natural" data-label="Natural"><span><b>Natural</b>Warm, soft, friendly</span></label>
+          </div>
+          </div>
+          <div role="radiogroup" aria-label="Your brand colour">
+          <div class="swatches">
+            <label class="any"><input type="radio" name="color" value="" data-label="we choose" checked><span>We choose</span></label>
+            <label><input type="radio" name="color" value="#E63946" data-label="red"><span style="--c:#E63946" title="Red"></span></label>
+            <label><input type="radio" name="color" value="#F4802C" data-label="orange"><span style="--c:#F4802C" title="Orange"></span></label>
+            <label><input type="radio" name="color" value="#F9C74F" data-label="yellow"><span style="--c:#F9C74F" title="Yellow"></span></label>
+            <label><input type="radio" name="color" value="#2A9D8F" data-label="green"><span style="--c:#2A9D8F" title="Green"></span></label>
+            <label><input type="radio" name="color" value="#3A86FF" data-label="blue"><span style="--c:#3A86FF" title="Blue"></span></label>
+            <label><input type="radio" name="color" value="#8338EC" data-label="purple"><span style="--c:#8338EC" title="Purple"></span></label>
+            <label><input type="radio" name="color" value="#FF5D8F" data-label="pink"><span style="--c:#FF5D8F" title="Pink"></span></label>
+            <label class="custom"><input type="color" id="order-custom" value="#3A86FF" aria-label="Pick your exact colour">Your exact colour</label>
+          </div>
+          </div>
+        </div>
+        <div class="step" role="group" aria-labelledby="love-lab">
+          <div class="sh"><span>05</span><h3 id="love-lab">Say it in your own words</h3><em>Optional</em></div>
+          <p class="hint">Type your own ending to any of these. The grey text in each box is only an example. Your words become the captions in your ad.</p>
+          <div class="says">
+            <label class="say"><span>People love it because</span><input type="text" name="p1" maxlength="48" autocomplete="off" data-kind="love" placeholder="Example: it keeps drinks cold for 24 hours"></label>
+            <label class="say"><span>It is different because</span><input type="text" name="p2" maxlength="48" autocomplete="off" data-kind="diff" placeholder="Example: it is the only one made from recycled steel"></label>
+            <label class="say"><span>It is perfect for</span><input type="text" name="p3" maxlength="48" autocomplete="off" data-kind="for" placeholder="Example: busy parents who hate washing up"></label>
+            <label class="say"><span>Right now we are offering<small>if you have a deal</small></span><input type="text" name="p4" maxlength="40" autocomplete="off" data-kind="offer" placeholder="Example: 20% off your first order"></label>
+          </div>
+          <div class="starters" id="starters" hidden>
+            <span>Not sure? Tap one to start, then make it yours.</span>
+            <div class="slist" id="starter-list"></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sh"><span>06</span><h3 id="drop-lab">Add product photos and your logo</h3><em>Optional</em></div>
+          <div class="drop" id="order-drop">
+            <input type="file" id="order-files-in" accept="image/*" multiple aria-labelledby="drop-lab">
+            <b>Drop your photos here, or click to choose</b>
+            <span>No photos? We can use the ones on your product page.</span>
+            <div class="thumbs" id="order-thumbs"></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="sh"><span>07</span><h3>Tell us what you want, in your own words</h3><em>Optional</em></div>
+          <p class="hint">Write it the way you would say it to a friend. A few lines is plenty.</p>
+          <label class="f"><textarea name="push" rows="4" maxlength="800" aria-label="Tell us what you want, in your own words" placeholder="Example: We are launching a vanilla flavour in March. Show it being poured, keep it fun, and mention the free shipping."></textarea></label>
+        </div>
+        <div class="step last">
+          <p class="err" id="order-err" role="alert" hidden></p>
+          <div class="send">
+            <button class="pill" type="submit">Continue to payment</button>
+            <p class="fine" id="pay-fine">Next: secure checkout. Full refund if we cannot make ads for your product.</p>
+          </div>
+          <div class="nextrow">
+            <span class="lab">What happens next</span>
+            <ol id="sum-next"></ol>
+          </div>
+        </div>
+      </form>
+      <div class="sent" id="order-sent" hidden tabindex="-1">
+        <span class="tag">Last step</span>
+        <h3 id="pay-head">Pay $150 to start.</h3>
+        <p id="pay-text">You pay $150 today and $150 when you are happy with your ads.</p>
+        <p class="fine">Secure checkout by Stripe. If we cannot make strong ads for your product, you get a full refund.</p>
+        <div class="cta"><button class="pill" type="button" id="order-pay">Pay $150 securely</button><button class="pill line" type="button" id="order-back">Edit my brief</button></div>
+        <p class="fine" id="pay-note" hidden>Preview only: the checkout is not connected yet, so nothing was charged or sent.</p>
+      </div>
+      <div class="alt">
+        <span class="fine">Have a question first?</span>
+        <span class="addr" id="addr">alex@firstthreestudios.com</span>
+        <button class="ghost" type="button" id="copy">Copy email address</button>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>First Three Studios</span>
+    <span>Nova Scotia, Canada</span>
+    <span>Video ads for online brands</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var stage=document.getElementById("stage");
+  if(!stage)return;
+  var orbit=document.getElementById("orbit"),devL=document.getElementById("dev-l"),
+      phones=[].slice.call(stage.querySelectorAll(".phone")),
+      vids=phones.map(function(p){return p.querySelector("video");}),
+      shades=phones.map(function(p){return p.querySelector(".shade");}),
+      lapV=document.getElementById("lap-video"),
+      cap=document.getElementById("cap"),glow=document.getElementById("glow"),
+      btnPause=document.getElementById("feed-pause"),btnNext=document.getElementById("feed-next");
+  var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ADS={dunk:{n:"04",title:"Sneaker",spec:true},chrome:{n:"02",title:"Fragrance",spec:true},razz:{n:"03",title:"Drink",spec:true}};
+  var ORDER=["dunk","chrome","razz"],PATTERN=["p","p","l","p"],HOLD={p:6,l:5},N=ORDER.length,DEG=Math.PI/180;
+  var cur=0,pat=0,device="p",angle=0,spin=0,intro=still?1:0,clock=0,t=0,last=0,busy=false,turning=false,paused=still,heroOn=true;
+  var sideNow=[null,null,null];
+
+  function play(v){if(!v)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function running(){return !paused&&heroOn&&document.visibilityState==="visible";}
+  function activeVideo(){return device==="l"?lapV:vids[cur];}
+  function restart(v){try{v.currentTime=0;}catch(e){}}
+  /* the three phone ads all play while the phones are in view; the laptop ad plays while the laptop is */
+  function sync(){
+    var on=running(),ph=on&&(device==="p"||turning),lp=on&&(device==="l"||turning);
+    vids.forEach(function(v){if(ph)play(v);else v.pause();});
+    if(lp)play(lapV);else lapV.pause();
+  }
+
+  /* The phones (as one group) and the laptop sit on opposite sides of a small circle. Turning the
+     circle half way swaps them: the one going to the back shrinks and is hidden. */
+  function group(a,r){
+    var depth=(1-Math.cos(a))/2;
+    return {x:Math.sin(a)*r,z:Math.cos(a)*r-r,rot:Math.sin(a)*-28*DEG,s:1-depth*.62,fade:Math.max(0,Math.min(1,1-(depth-.3)/.45)),front:depth<.5};
+  }
+  function setDev(el,x,y,z,rot,sc,op,zi){
+    el.style.transform="translate(-50%,-50%) translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px) rotateY("+(rot/DEG).toFixed(2)+"deg) scale("+sc.toFixed(3)+")";
+    el.style.opacity=op.toFixed(3);
+    el.style.visibility=op<=0?"hidden":"visible";
+    el.style.zIndex=zi;
+  }
+  function place(){
+    var w=stage.clientWidth,pw=phones[0].offsetWidth,r=Math.min(300,w*.27);
+    var gl=group(angle+Math.PI,r);
+    /* in front, the laptop floats a little and sits at a slight, slowly shifting angle */
+    var lf=still?0:gl.fade;
+    setDev(devL,gl.x,Math.sin(clock*.8+1)*4*lf,gl.z,gl.rot+(-5+Math.sin(clock*.5)*3.5)*DEG*lf,gl.s,gl.fade,gl.front?20:1);
+    /* the phones stand on their own little ring: one in front, one each side, turned inward */
+    var g=group(angle,r),cr=Math.cos(g.rot),sr=Math.sin(g.rot);
+    var R=Math.min(pw*.98,w*.46)/.866,D=pw*.5;
+    var sway=still?0:Math.sin(clock*.55)*.028;
+    for(var i=0;i<N;i++){
+      var u=i-spin-sway;u=((u+1.5)%N+N)%N-1.5;
+      var th=u*2*Math.PI/N,off=Math.abs(Math.sin(th/2));
+      var lx=Math.sin(th)*R*intro,lz=(Math.cos(th)-1)*D;
+      var ly=(still?0:Math.sin(clock*.9+i*2.1)*5)+(1-intro)*90;
+      setDev(phones[i],g.x+g.s*(lx*cr+lz*sr),ly*g.s,g.z+g.s*(lz*cr-lx*sr),g.rot-Math.sin(th)*26*DEG*intro,g.s*(1-off*.12),g.fade*Math.min(1,intro*5),g.front?10-Math.round(off*8):2);
+      shades[i].style.opacity=(off*.2).toFixed(3);
+      var side=off>.25;
+      if(side!==sideNow[i]){sideNow[i]=side;phones[i].style.cursor=side?"pointer":"";}
+    }
+  }
+  function tween(dur,stepFn,done,out){
+    if(still){stepFn(1);place();done();return;}
+    var t0=null;
+    function f(now){
+      if(t0===null)t0=now;
+      var k=Math.min(1,(now-t0)/dur);
+      stepFn(out?1-Math.pow(1-k,3):k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);
+      place();
+      if(k<1)requestAnimationFrame(f);else done();
+    }
+    requestAnimationFrame(f);
+  }
+  function turn(cb){
+    var from=angle;
+    turning=true;sync();
+    tween(1300,function(e){angle=from+Math.PI*e;},function(){angle=(from+Math.PI)%(2*Math.PI);turning=false;place();cb();});
+  }
+  /* bring one phone round to the front */
+  function rotateTo(i,nearest,cb){
+    var from=spin,d=nearest?((i-from+1.5)%N+N)%N-1.5:((i-from)%N+N)%N;
+    restart(vids[i]);
+    tween(950,function(e){spin=from+d*e;},function(){spin=i;place();cb();});
+  }
+
+  /* the laptop always plays the running film, full screen, the way a brand's homepage would */
+  function setLaptop(){restart(lapV);}
+  function begin(want){
+    var id=ORDER[cur];
+    device=want;t=0;busy=false;
+    cap.textContent=want==="l"?"Spec film 01 · Running shoe · on a brand website":(ADS[id].spec?"Spec film ":"Sample ")+ADS[id].n+" · "+ADS[id].title+" · in a feed";
+    sync();
+  }
+  function next(){
+    if(busy)return;busy=true;
+    pat=(pat+1)%PATTERN.length;cur=(cur+1)%N;
+    var want=PATTERN[pat];
+    if(want==="l"){
+      setLaptop(ORDER[cur]);
+      if(device==="l"){begin("l");return;}
+      turn(function(){begin("l");});
+    }else if(device==="l"){
+      spin=cur;restart(vids[cur]);
+      turn(function(){begin("p");});
+    }else{
+      rotateTo(cur,false,function(){begin("p");});
+    }
+  }
+  /* tapping a side phone brings it to the front */
+  phones.forEach(function(p,i){
+    p.addEventListener("click",function(){
+      if(busy||device!=="p"||i===cur)return;
+      busy=true;cur=i;
+      rotateTo(i,true,function(){begin("p");});
+    });
+  });
+
+  function tick(now){
+    if(running()){
+      var dt=last?Math.min(.25,(now-last)/1000):0;
+      last=now;clock+=dt;
+      if(!busy){t+=dt;if(t>=HOLD[device])next();}
+    }else{last=0;}
+    if(heroOn||busy)place();
+    requestAnimationFrame(tick);
+  }
+
+  /* a soft cloud behind the devices that follows the ad on screen */
+  var gctx=glow&&glow.getContext?glow.getContext("2d"):null;
+  if(gctx&&!still){
+    setInterval(function(){
+      if(!running())return;
+      var v=activeVideo();
+      if(v&&v.readyState>=2){try{gctx.drawImage(v,0,0,glow.width,glow.height);}catch(e){}}
+    },160);
+  }
+
+  btnPause.addEventListener("click",function(){
+    paused=!paused;
+    btnPause.textContent=paused?"Play":"Pause";
+    last=0;sync();
+  });
+  btnNext.addEventListener("click",next);
+  if(still)btnPause.textContent="Play";
+
+  var heroIo=new IntersectionObserver(function(entries){
+    heroOn=entries[0].isIntersecting;
+    last=0;sync();
+  },{threshold:0.2});
+  heroIo.observe(stage);
+  document.addEventListener("visibilitychange",function(){last=0;sync();});
+  window.addEventListener("resize",place);
+
+  place();begin("p");
+  /* opening move: the phones rise and fan out from behind the middle one */
+  if(!still)tween(1600,function(e){intro=e;},function(){intro=1;},true);
+  requestAnimationFrame(tick);
+
+  // work section: each ad plays only while it is on screen
+  var workIo=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause();});
+  },{threshold:0.5});
+  [].forEach.call(document.querySelectorAll(".frame video"),function(v){workIo.observe(v);});
+  // sound buttons on the featured films: one film can have sound at a time
+  var snds=[].slice.call(document.querySelectorAll(".snd"));
+  snds.forEach(function(bt){
+    bt.addEventListener("click",function(){
+      var v=bt.parentNode.querySelector("video"),on=v.muted;
+      snds.forEach(function(o){var ov=o.parentNode.querySelector("video");ov.muted=true;o.setAttribute("aria-pressed","false");o.textContent="Sound on";});
+      if(on){v.muted=false;try{v.currentTime=0;}catch(e){}play(v);bt.setAttribute("aria-pressed","true");bt.textContent="Sound off";}
+    });
+  });
+
+  // the whole stage leans a little toward the pointer on large screens
+  var fine=window.matchMedia&&window.matchMedia("(min-width:960px) and (pointer:fine)").matches;
+  if(orbit&&fine&&!still){
+    var want=null,queued=false;
+    stage.addEventListener("pointermove",function(ev){
+      var r=stage.getBoundingClientRect();
+      want={x:(ev.clientX-r.left)/r.width-.5,y:(ev.clientY-r.top)/r.height-.5};
+      if(queued)return;queued=true;
+      requestAnimationFrame(function(){
+        queued=false;if(!want)return;
+        orbit.style.transform="rotateY("+(want.x*8).toFixed(2)+"deg) rotateX("+(-want.y*6).toFixed(2)+"deg)";
+      });
+    });
+    stage.addEventListener("pointerleave",function(){want=null;orbit.style.transition="transform .6s ease";orbit.style.transform="";setTimeout(function(){orbit.style.transition="";},650);});
+  }
+
+  // order form: the plan buttons pre-select a plan; sending opens the visitor's email app with the request filled in
+  var order=document.getElementById("order"),sent=document.getElementById("order-sent"),oerr=document.getElementById("order-err");
+  if(order&&sent){
+    /* the order form lives on its own screen: "Get started" and the plan buttons open it, "Back to the site" closes it */
+    var mainEl=document.querySelector("main"),topEl=document.querySelector(".top"),startEl=document.getElementById("start");
+    var PLANS=[
+      {name:"Starter pack",amt:"$300",unit:"USD · one time",
+       terms:[["3 ads","10 to 20 seconds each, vertical"],["Delivered in 5 days","From the day you pay the first half"],["One round of changes","Included in the price"],["Half to start","Half when you are happy with the ads"]],
+       pay:"$150",head:"Pay $150 to start.",text:"You pay $150 today and $150 when you are happy with your ads.",
+       next:["You pay $150 today through a secure checkout.","Your ads arrive within 5 days.","You pay the other $150 when you are happy, and get the clean files."]},
+      {name:"4 ads a month",amt:"$400",unit:"USD / month",
+       terms:[["4 new ads every month","They arrive together in the first week"],["One round of changes","On every set of ads, every month"],["Cancel any time","No contract, billed once a month"]],
+       pay:"$400",head:"Pay $400 to start your first month.",text:"You pay $400 today, then $400 on the same day each month. Cancel any time.",
+       next:["You pay the first month today through a secure checkout.","Your first 4 ads arrive within a week.","New ads every month. Cancel any time."]},
+      {name:"8 ads a month",amt:"$750",unit:"USD / month",
+       terms:[["8 new ads every month","Two sets of 4, two weeks apart"],["One round of changes","On every set of ads, every month"],["Cancel any time","No contract, billed once a month"]],
+       pay:"$750",head:"Pay $750 to start your first month.",text:"You pay $750 today, then $750 on the same day each month. Cancel any time.",
+       next:["You pay the first month today through a secure checkout.","Your first 4 ads arrive within a week, the next 4 two weeks later.","New ads every month. Cancel any time."]}
+    ];
+    var radios=order.querySelectorAll('input[name="plan"]');
+    function summary(){
+      var i=0;[].forEach.call(radios,function(r,k){if(r.checked)i=k;});
+      var P=PLANS[i],put=function(id,t){document.getElementById(id).textContent=t;};
+      put("sum-name",P.name);put("sum-amt",P.amt);put("sum-unit",P.unit);
+      var ol=document.getElementById("sum-next");ol.textContent="";
+      P.next.forEach(function(t){var li=document.createElement("li"),sp=document.createElement("span");sp.textContent=t;li.appendChild(sp);ol.appendChild(li);});
+    }
+    [].forEach.call(radios,function(r){r.addEventListener("change",summary);});
+    /* the order page's own phone and brief readout: both fill in as the form does */
+    var demoEl=document.getElementById("demo"),demoV=document.getElementById("demo-video"),
+        demoBrand=document.getElementById("demo-brand"),demoBrand2=document.getElementById("demo-brand2"),demoPoints=document.getElementById("demo-points"),demoSite=document.getElementById("demo-site"),demoAi=document.getElementById("demo-ai"),
+        CAPTION={"Price":"Fair price","Quality":"Top quality","Looks":"Looks great","Results":"Really works","Easy to use":"Easy to use","Comfort":"Feels great","Taste":"Tastes great","Lasts long":"Made to last"},
+        fileIn=document.getElementById("order-files-in"),thumbs=document.getElementById("order-thumbs"),dropEl=document.getElementById("order-drop"),
+        STYLE={close:"shoe",action:"shaker",person:"athlete",any:"shoe"},urls=[],photoCount=0,lastSig="",
+        customIn=document.getElementById("order-custom"),customColor="",LOOKS=["clean","bold","premium","natural"];
+    function pick(name){return order.querySelector('input[name="'+name+'"]:checked');}
+    function inkFor(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#0A0A0A":"#FFFFFF";}
+    function startVideos(on){[].forEach.call(startEl.querySelectorAll("video"),function(v){if(on){var q=v.play();if(q&&q.catch)q.catch(function(){});}else v.pause();});}
+    /* their own words: each finished sentence becomes one caption */
+    var sayIns=[].slice.call(order.querySelectorAll(".say input"));
+    function capOf(inp){
+      var v=(inp.value||"").trim().replace(/[.\u2026\s]+$/,"");
+      if(!v)return "";
+      if(inp.getAttribute("data-kind")==="for")return "For "+v.replace(/^for\s+/i,"");
+      v=v.replace(/^(it'?s|it is|it)\s+/i,"");
+      return v.charAt(0).toUpperCase()+v.slice(1);
+    }
+    function loves(){return sayIns.filter(function(i){return i.getAttribute("data-kind")!=="offer";}).map(capOf).filter(function(c){return !!c;});}
+    function offer(){return capOf(order.elements.p4);}
+    var STARTERS={love:["it works fast","it tastes great","it lasts for years","it feels great to use"],
+                  diff:["it is made by hand","it is the only one that ","it costs less than ","it uses better materials"],
+                  "for":["busy people","gym goers","new parents","anyone who "],
+                  offer:["free shipping","20% off this week","buy one, get one free","a free gift with every order"]},
+        startBox=document.getElementById("starters"),startList=document.getElementById("starter-list");
+    function starters(inp){
+      startList.textContent="";
+      (STARTERS[inp.getAttribute("data-kind")]||[]).forEach(function(t){
+        var bt=document.createElement("button");bt.type="button";bt.className="starter";
+        bt.textContent=/\s$/.test(t)?t.trim()+"\u2026":t;
+        bt.addEventListener("mousedown",function(ev){ev.preventDefault();});
+        bt.addEventListener("click",function(){
+          inp.value=t;inp.focus();
+          try{inp.setSelectionRange(t.length,t.length);}catch(e){}
+          inp.dispatchEvent(new Event("input",{bubbles:true}));
+        });
+        startList.appendChild(bt);
+      });
+      startBox.hidden=false;
+    }
+    sayIns.forEach(function(inp){inp.addEventListener("focus",function(){starters(inp);});});
+    function styleLabel(){var r=order.querySelector('input[name="style"]:checked');return r?r.getAttribute("data-label"):"We choose";}
+    function brief(){
+      var txt=function(n){return (order.elements[n].value||"").trim();},st=order.elements.style.value||"any",clip=STYLE[st]||"shoe",src="clips/"+clip+".mp4",lv=loves();
+      if(demoV.getAttribute("src")!==src){demoV.setAttribute("poster","clips/"+clip+".jpg");demoV.setAttribute("src",src);if(mainEl.classList.contains("ordering")){var q=demoV.play();if(q&&q.catch)q.catch(function(){});}}
+      demoAi.hidden=st!=="person";
+      var bn=txt("brand")||"Your brand",site=txt("link").replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];
+      demoBrand.textContent=bn;demoBrand2.textContent=bn;
+      demoSite.textContent=site&&site.indexOf(".")>0?site:"yourstore.com";
+      var caps=lv,off=offer();
+      document.getElementById("demo-offer").textContent=off;
+      if(demoPoints.getAttribute("data-sig")!==caps.join("|")){
+        demoPoints.setAttribute("data-sig",caps.join("|"));demoPoints.textContent="";
+        caps.forEach(function(c){var el=document.createElement("i");el.textContent=c;if(!lv.length)el.className="ghost";demoPoints.appendChild(el);});
+      }
+      var lookR=pick("look"),look=lookR?lookR.value:"",colR=pick("color"),acc=customColor||(colR?colR.value:"");
+      LOOKS.forEach(function(k){demoEl.classList.toggle("look-"+k,k===look);});
+      demoEl.style.setProperty("--acc",acc||"#FFFFFF");demoEl.style.setProperty("--acc-ink",inkFor(acc||"#FFFFFF"));sumEl.style.setProperty("--acc",acc||"#FFFFFF");
+      customIn.parentNode.classList.toggle("on",!!customColor);
+      var rows={plan:true,price:true,brand:!!txt("brand"),link:txt("link").indexOf(".")>0,style:st!=="any",look:!!look,color:!!acc,love:lv.length>0||!!off,files:photoCount>0};
+      var put=function(id,t){document.getElementById(id).textContent=t;};
+      put("b-brand",txt("brand")||"waiting");
+      put("b-link",rows.link?txt("link").replace(/^https?:\/\//,"").replace(/^www\./,""):"waiting");
+      put("b-style",st==="any"?"we choose":styleLabel().toLowerCase());
+      put("b-look",look?lookR.getAttribute("data-label").toLowerCase():"we choose");
+      put("b-color",acc?(customColor?acc.toUpperCase():colR.getAttribute("data-label")+" "+acc.toUpperCase()):"we choose");
+      document.getElementById("b-dot").style.setProperty("--dot",acc||"transparent");
+      put("b-love",lv.length?lv.join(", ").toLowerCase():"none yet");
+      put("b-files",photoCount?photoCount+(photoCount===1?" photo":" photos")+" received":"none yet");
+      [].forEach.call(document.querySelectorAll(".blist li"),function(li){li.classList.toggle("on",!!rows[li.getAttribute("data-k")]);});
+      var need=["name","email","brand","link"].filter(function(n){return n==="link"?rows.link:!!txt(n);}).length;
+      var pct=Math.round((need*15)+(rows.style?8:0)+(rows.look?8:0)+(rows.color?8:0)+(rows.love?8:0)+(rows.files?8:0));
+      put("brief-pct",pct+"% ready");document.getElementById("brief-bar").style.width=pct+"%";
+      var sig=[txt("brand"),st,look,acc,lv.join(),off,photoCount,order.elements.plan.value].join("|");
+      if(sig!==lastSig){lastSig=sig;if(!still){demoEl.classList.remove("live");void demoEl.offsetWidth;demoEl.classList.add("live");}}
+    }
+    function photos(){
+      urls.forEach(function(u){URL.revokeObjectURL(u);});urls=[];thumbs.textContent="";
+      var list=[].filter.call(fileIn.files||[],function(f){return /^image\//.test(f.type);});
+      photoCount=list.length;
+      say(photoCount?"Photos → "+photoCount+" received":"Photos removed");
+      list.slice(0,6).forEach(function(f){var u=URL.createObjectURL(f);urls.push(u);var im=document.createElement("img");im.src=u;im.alt="";thumbs.appendChild(im);});
+      if(list.length>6){var more=document.createElement("span");more.className="fine";more.textContent="+"+(list.length-6)+" more";thumbs.appendChild(more);}
+      dropEl.classList.toggle("has",photoCount>0);
+      brief();
+    }
+    /* every choice is announced under the phone, and the phone jumps to the part of the ad that just changed */
+    var tickEl=document.getElementById("demo-tick");
+    function say(msg){tickEl.textContent=msg;tickEl.classList.remove("flash");void tickEl.offsetWidth;tickEl.classList.add("flash");}
+    function jump(sec){
+      if(still||!document.getAnimations)return;
+      document.getAnimations().forEach(function(an){
+        var tg=an.effect&&an.effect.target;
+        if(tg&&demoEl.contains(tg)&&tg!==demoEl&&!tg.classList.contains("scan")){try{an.currentTime=sec*1000;}catch(e){}}
+      });
+    }
+    function note(t){
+      var n=t.name||"",val=function(x){return (order.elements[x].value||"").trim();},l;
+      if(n==="brand"){say("Brand → "+(val("brand")||"your brand"));jump(.5);}
+      else if(n==="link"){say("Product page → "+(val("link").replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0]||"waiting"));jump(4.4);}
+      else if(n==="style"){say("Shot → "+styleLabel().toLowerCase());jump(.5);}
+      else if(n==="look"){say("Look → "+t.getAttribute("data-label").toLowerCase());jump(.5);}
+      else if(n==="color"){say("Colour → "+t.getAttribute("data-label"));jump(4.4);}
+      else if(t===customIn){say("Colour → "+customIn.value.toUpperCase());jump(4.4);}
+      else if(n==="p1"||n==="p2"||n==="p3"){l=capOf(t);say(l?"Caption → "+l:"Caption cleared");jump(3.6);}
+      else if(n==="p4"){l=capOf(t);say(l?"Offer → "+l:"Offer cleared");jump(4.4);}
+      else if(n==="plan"){say("Plan → "+document.getElementById("sum-name").textContent);}
+    }
+    order.addEventListener("input",function(ev){
+      if(ev.target===customIn){customColor=customIn.value;var c=pick("color");if(c)c.checked=false;}
+      if(ev.target.name==="color")customColor="";
+      if(ev.target.name==="plan")summary();
+      brief();note(ev.target);
+    });
+    order.addEventListener("change",function(ev){
+      if(ev.target===fileIn){photos();return;}
+      if(ev.target.name==="color")customColor="";
+      if(ev.target.name==="love"){
+        var full=loves().length>=3;
+        [].forEach.call(order.querySelectorAll('input[name="love"]'),function(c){c.disabled=full&&!c.checked;});
+      }
+      brief();
+    });
+    ["dragenter","dragover"].forEach(function(n){dropEl.addEventListener(n,function(){dropEl.classList.add("over");});});
+    ["dragleave","drop"].forEach(function(n){dropEl.addEventListener(n,function(){dropEl.classList.remove("over");});});
+
+    var sumEl=startEl.querySelector(".summary");
+    function stick(){sumEl.style.top=Math.min(20,window.innerHeight-sumEl.offsetHeight-20)+"px";}
+    window.addEventListener("resize",stick);
+    function showStart(){
+      if(!mainEl.classList.contains("ordering")){
+        mainEl.classList.add("ordering");topEl.classList.add("ordering");startEl.hidden=false;
+      }
+      summary();startVideos(true);window.scrollTo(0,0);stick();
+    }
+    function showHome(target){
+      mainEl.classList.remove("ordering");topEl.classList.remove("ordering");startEl.hidden=true;startVideos(false);
+      var el=target&&target!=="#top"?document.querySelector(target):null;
+      if(el)el.scrollIntoView();else window.scrollTo(0,0);
+    }
+    [].forEach.call(document.querySelectorAll('a[href="#start"]'),function(a){
+      a.addEventListener("click",function(ev){
+        ev.preventDefault();
+        var k=a.getAttribute("data-plan");
+        if(k!==null&&radios[+k])radios[+k].checked=true;
+        showStart();
+        try{history.pushState({start:true},"","#start");}catch(e){}
+      });
+    });
+    [].forEach.call(document.querySelectorAll(".top a:not([href='#start'])"),function(a){
+      a.addEventListener("click",function(ev){
+        if(!mainEl.classList.contains("ordering"))return;
+        ev.preventDefault();
+        showHome(a.getAttribute("href"));
+        try{history.pushState({},"",a.getAttribute("href"));}catch(e){}
+      });
+    });
+    window.addEventListener("popstate",function(){
+      if(location.hash==="#start")showStart();else if(mainEl.classList.contains("ordering"))showHome(location.hash||"#top");
+    });
+    summary();brief();
+    if(location.hash==="#start")showStart();
+    var request="";
+    order.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var v=function(n){return (order.elements[n].value||"").trim();},bad=[];
+      ["name","email","brand","link"].forEach(function(n){
+        var ok=v(n).length>0;
+        if(ok&&n==="email")ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n));
+        if(ok&&n==="link")ok=v(n).indexOf(".")>0&&!/\s/.test(v(n));
+        order.elements[n].setAttribute("aria-invalid",ok?"false":"true");
+        if(!ok)bad.push(n);
+      });
+      if(bad.length){
+        oerr.textContent=bad.indexOf("email")>-1&&v("email")?"That email address does not look right. Please check it.":bad.indexOf("link")>-1&&v("link")?"That product link does not look right. Please check it.":"Please fill in the highlighted boxes.";
+        oerr.hidden=false;order.elements[bad[0]].focus();return;
+      }
+      oerr.hidden=true;
+      var lv=loves();
+      request="Plan: "+v("plan")+"\nName: "+v("name")+"\nEmail: "+v("email")+"\nBrand: "+v("brand")+"\nProduct link: "+v("link")+"\nStyle: "+styleLabel()+"\nLook: "+(pick("look")?pick("look").getAttribute("data-label"):"We choose")+"\nBrand colour: "+(customColor||(pick("color")&&pick("color").value)||"We choose")+(v("p1")?"\nPeople love it because: "+v("p1"):"")+(v("p2")?"\nIt is different because: "+v("p2"):"")+(v("p3")?"\nIt is perfect for: "+v("p3"):"")+(v("p4")?"\nOffer: "+v("p4"):"")+(v("push")?"\nIn their words: "+v("push"):"")+(photoCount?"\nPhotos: "+photoCount:"");
+      var pi=0;[].forEach.call(radios,function(r,k){if(r.checked)pi=k;});
+      var P=PLANS[pi];
+      document.getElementById("pay-head").textContent=P.head;
+      document.getElementById("pay-text").textContent=P.text;
+      opay.textContent="Pay "+P.pay+" securely";
+      document.getElementById("pay-note").hidden=true;
+      order.hidden=true;sent.hidden=false;sent.focus();
+    });
+    /* PAY_LINKS: one Stripe payment link per plan goes here when the account exists. Until then the button only explains itself. */
+    var PAY_LINKS=["","",""],opay=document.getElementById("order-pay"),oback=document.getElementById("order-back");
+    opay.addEventListener("click",function(){
+      var pi=0;[].forEach.call(radios,function(r,k){if(r.checked)pi=k;});
+      if(PAY_LINKS[pi]){window.location.href=PAY_LINKS[pi]+"?prefilled_email="+encodeURIComponent((order.elements.email.value||"").trim());return;}
+      document.getElementById("pay-note").hidden=false;
+    });
+    oback.addEventListener("click",function(){sent.hidden=true;order.hidden=false;order.elements.name.focus();});
+  }
+
+  var btn=document.getElementById("copy"),addr=document.getElementById("addr");
+  if(btn&&addr){
+    btn.addEventListener("click",function(){
+      var text=addr.textContent.trim();
+      var done=function(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy email address";},1600);};
+      var pick=function(){try{var r=document.createRange();r.selectNodeContents(addr);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent="Address selected. Copy it now.";}catch(e){}};
+      try{navigator.clipboard.writeText(text).then(done,pick);}catch(e){pick();}
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
