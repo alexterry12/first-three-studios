@@ -611,6 +611,8 @@ main.ordering>section:not(.start){display:none}
 .mb-back{flex:none;font:inherit;font-size:1rem;color:#fff;background:transparent;border:1px solid #4A4A4A;border-radius:999px;padding:14px 20px;cursor:pointer}
 .mb-next{flex:1;font:inherit;font-size:1.05rem;font-weight:600;color:#0A0A0A;background:#fff;border:0;border-radius:999px;padding:15px 20px;cursor:pointer}
 .mb-fine{color:#8E8E8E;font-size:.86rem;line-height:1.4;margin-top:12px}
+
+.tapplay{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-size:1.02rem;font-weight:600;color:#fff;background:rgba(0,0,0,.74);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:13px 22px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
 </style>
 
 <header class="top">
@@ -634,6 +636,7 @@ main.ordering>section:not(.start){display:none}
       <p class="lede">First Three Studios makes short video ads for online brands, ready for Reels, TikTok, Shorts and your own store.</p>
 
       <div class="stage" id="stage" role="img" aria-label="Three phones each play a sample video ad and turn like a carousel. Then they trade places with a laptop that plays an ad full screen on a brand website.">
+        <button class="tapplay" id="tapplay" type="button" hidden>&#9654;&nbsp; Tap to play</button>
         <div class="orbit" id="orbit">
           <canvas class="glow" id="glow" width="36" height="64" aria-hidden="true"></canvas>
 
@@ -1080,19 +1083,20 @@ main.ordering>section:not(.start){display:none}
   var cur=0,pat=0,device="p",angle=0,spin=0,intro=still?1:0,clock=0,t=0,last=0,busy=false,turning=false,paused=still,heroOn=true;
   var sideNow=[null,null,null];
 
-  function play(v){if(!v)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  var tapEl=document.getElementById("tapplay");
+  function play(v){if(!v)return;var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==="NotAllowedError"&&tapEl&&heroOn)tapEl.hidden=false;});}
   function running(){return !paused&&heroOn&&document.visibilityState==="visible";}
   function activeVideo(){return device==="l"?lapV:vids[cur];}
   function restart(v){try{if(v.readyState>0)v.currentTime=0;}catch(e){}}
   /* phones and touch screens decode one hero video at a time; side phones show their still picture */
   var lite=!!(window.matchMedia&&window.matchMedia("(max-width:760px), (pointer:coarse)").matches);
   [].forEach.call(document.querySelectorAll(".post video,.hero2 video"),function(v){
-    v.addEventListener("playing",function(){v.classList.add("on");});
+    v.addEventListener("playing",function(){v.classList.add("on");if(tapEl)tapEl.hidden=true;});
   });
   /* the three phone ads all play while the phones are in view; the laptop ad plays while the laptop is */
   function sync(){
     var on=running(),ph=on&&(device==="p"||turning),lp=on&&(device==="l"||turning);
-    vids.forEach(function(v,i){if(ph&&(!lite||i===cur))play(v);else v.pause();});
+    vids.forEach(function(v){if(ph)play(v);else v.pause();});
     if(lp)play(lapV);else lapV.pause();
   }
 
@@ -1224,17 +1228,31 @@ main.ordering>section:not(.start){display:none}
 
   place();begin("p");
   /* some phones block video until the visitor touches the page (an iPhone in Low Power Mode does); start on the first touch */
-  var unlocked=false;
   ["touchend","click","keydown"].forEach(function(n){
-    document.addEventListener(n,function(){if(unlocked)return;unlocked=true;sync();},{passive:true});
+    document.addEventListener(n,function(){
+      sync();
+      [].forEach.call(document.querySelectorAll(".frame video"),function(v){if(v.__vis&&v.paused)play(v);});
+    },{passive:true});
   });
+  setInterval(function(){
+    if(!running())return;
+    var want=[];
+    if(device==="p"||turning)want=want.concat(vids);
+    if(device==="l"||turning)want.push(lapV);
+    want.forEach(function(v){
+      var k=v.__k||(v.__k={t:-1,n:0});
+      if(v.paused){play(v);k.n=0;k.t=-1;return;}
+      if(v.currentTime===k.t){k.n++;if(k.n>=3){k.n=0;try{if(v.readyState<2)v.load();}catch(e){}play(v);}}else k.n=0;
+      k.t=v.currentTime;
+    });
+  },1000);
   /* opening move: the phones rise and fan out from behind the middle one */
   if(!still)tween(1600,function(e){intro=e;},function(){intro=1;},true);
   requestAnimationFrame(tick);
 
   // work section: each ad plays only while it is on screen
   var workIo=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting)play(e.target);else e.target.pause();});
+    entries.forEach(function(e){e.target.__vis=e.isIntersecting;if(e.isIntersecting)play(e.target);else e.target.pause();});
   },{threshold:0.5});
   [].forEach.call(document.querySelectorAll(".frame video"),function(v){workIo.observe(v);});
   // sound buttons on the featured films: one film can have sound at a time
