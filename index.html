@@ -612,7 +612,11 @@ main.ordering>section:not(.start){display:none}
 .mb-next{flex:1;font:inherit;font-size:1.05rem;font-weight:600;color:#0A0A0A;background:#fff;border:0;border-radius:999px;padding:15px 20px;cursor:pointer}
 .mb-fine{color:#8E8E8E;font-size:.86rem;line-height:1.4;margin-top:12px}
 
-.tapplay{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-size:1.02rem;font-weight:600;color:#fff;background:rgba(0,0,0,.74);border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:13px 22px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
+/* a moving-picture copy of each ad, shown only when a phone refuses to start the real video by itself */
+img.anim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame img.anim{z-index:1}
+.frame .ai,.frame .spec{z-index:2}
+.hero2 img.anim{object-position:50% 45%}
 </style>
 
 <header class="top">
@@ -636,7 +640,6 @@ main.ordering>section:not(.start){display:none}
       <p class="lede">First Three Studios makes short video ads for online brands, ready for Reels, TikTok, Shorts and your own store.</p>
 
       <div class="stage" id="stage" role="img" aria-label="Three phones each play a sample video ad and turn like a carousel. Then they trade places with a laptop that plays an ad full screen on a brand website.">
-        <button class="tapplay" id="tapplay" type="button" hidden>&#9654;&nbsp; Tap to play</button>
         <div class="orbit" id="orbit">
           <canvas class="glow" id="glow" width="36" height="64" aria-hidden="true"></canvas>
 
@@ -646,6 +649,7 @@ main.ordering>section:not(.start){display:none}
               <div class="screen" id="lap-screen">
                 <div class="chrome"><i></i><i></i><i></i><span>yourbrand.com</span></div>
                 <div class="hero2" style="background-image:url(clips/roadwide.jpg)">
+                  <img class="anim" alt="" hidden data-src="clips/roadwide.webp">
                   <video class="fgv" id="lap-video" muted loop playsinline preload="metadata" poster="clips/roadwide.jpg" src="clips/roadwide.mp4"></video>
                   <div class="hshade"></div>
                   <div class="hnav"><b>Your brand</b><span>New</span><span>Shop</span><span>About</span><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div>
@@ -662,6 +666,7 @@ main.ordering>section:not(.start){display:none}
               <div class="island"></div>
               <div class="statusbar"><span>3:00</span><span>5G</span></div>
               <article class="post" style="background-image:url(clips/dunk.jpg)">
+                <img class="anim" alt="" hidden data-src="clips/dunk.webp">
                 <video muted loop playsinline preload="auto" poster="clips/dunk.jpg" src="clips/dunk.mp4"></video>
                 <span class="ad-flag">Spec ad</span>
                 <div class="ad-meta"><b>Spec film 04</b><span>Sneaker · not a client</span></div>
@@ -679,6 +684,7 @@ main.ordering>section:not(.start){display:none}
               <div class="island"></div>
               <div class="statusbar"><span>3:00</span><span>5G</span></div>
               <article class="post" style="background-image:url(clips/chrome.jpg)">
+                <img class="anim" alt="" hidden data-src="clips/chrome.webp">
                 <video muted loop playsinline preload="auto" poster="clips/chrome.jpg" src="clips/chrome.mp4"></video>
                 <span class="ad-flag">Spec ad</span>
                 <div class="ad-meta"><b>Spec film 02</b><span>Fragrance · not a client</span></div>
@@ -696,6 +702,7 @@ main.ordering>section:not(.start){display:none}
               <div class="island"></div>
               <div class="statusbar"><span>3:00</span><span>5G</span></div>
               <article class="post" style="background-image:url(clips/razz.jpg)">
+                <img class="anim" alt="" hidden data-src="clips/razz.webp">
                 <video muted loop playsinline preload="auto" poster="clips/razz.jpg" src="clips/razz.mp4"></video>
                 <span class="ad-flag">Spec ad</span>
                 <div class="ad-meta"><b>Spec film 03</b><span>Drink · not a client</span></div>
@@ -752,22 +759,22 @@ main.ordering>section:not(.start){display:none}
       </div>
       <div class="work feat">
         <article class="piece">
-          <div class="frame"><video muted loop playsinline preload="none" poster="clips/road.jpg" src="clips/road.mp4"></video><span class="ai">AI-generated</span><span class="spec">Spec ad</span></div>
+          <div class="frame"><img class="anim" alt="" hidden data-src="clips/road.webp"><video muted loop playsinline preload="none" poster="clips/road.jpg" src="clips/road.mp4"></video><span class="ai">AI-generated</span><span class="spec">Spec ad</span></div>
           <div class="cap"><h3>Nobody's watching</h3><span class="tag">Spec film 01 · 15 s</span></div>
           <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
         </article>
         <article class="piece">
-          <div class="frame"><video muted loop playsinline preload="none" poster="clips/chrome.jpg" src="clips/chrome.mp4"></video><span class="spec">Spec ad</span></div>
+          <div class="frame"><img class="anim" alt="" hidden data-src="clips/chrome.webp"><video muted loop playsinline preload="none" poster="clips/chrome.jpg" src="clips/chrome.mp4"></video><span class="spec">Spec ad</span></div>
           <div class="cap"><h3>Liquid chrome</h3><span class="tag">Spec film 02 · 15 s</span></div>
           <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
         </article>
         <article class="piece">
-          <div class="frame"><video muted loop playsinline preload="none" poster="clips/razz.jpg" src="clips/razz.mp4"></video><span class="spec">Spec ad</span></div>
+          <div class="frame"><img class="anim" alt="" hidden data-src="clips/razz.webp"><video muted loop playsinline preload="none" poster="clips/razz.jpg" src="clips/razz.mp4"></video><span class="spec">Spec ad</span></div>
           <div class="cap"><h3>Raspberry sky</h3><span class="tag">Spec film 03 · 7 s</span></div>
           <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
         </article>
         <article class="piece">
-          <div class="frame"><video muted loop playsinline preload="none" poster="clips/dunk.jpg" src="clips/dunk.mp4"></video><span class="spec">Spec ad</span></div>
+          <div class="frame"><img class="anim" alt="" hidden data-src="clips/dunk.webp"><video muted loop playsinline preload="none" poster="clips/dunk.jpg" src="clips/dunk.mp4"></video><span class="spec">Spec ad</span></div>
           <div class="cap"><h3>Red and silver</h3><span class="tag">Spec film 04 · 15 s</span></div>
           <button class="ghost snd" type="button" aria-pressed="false">Sound on</button>
         </article>
@@ -775,15 +782,15 @@ main.ordering>section:not(.start){display:none}
       <p class="note">These four films are spec ads, made to show what we can do. They were not made for, paid for or approved by Nike, Jean Paul Gaultier, Bacardi or any other brand. The runner in the first film is AI-generated.</p>
       <div class="work">
         <article class="piece">
-          <div class="frame"><video muted loop playsinline preload="none" poster="clips/athlete.jpg" src="clips/athlete.mp4"></video><span class="ai">AI-generated</span></div>
+          <div class="frame"><img class="anim" alt="" hidden data-src="clips/athlete.webp"><video muted loop playsinline preload="none" poster="clips/athlete.jpg" src="clips/athlete.mp4"></video><span class="ai">AI-generated</span></div>
           <div class="cap"><h3>Lifestyle</h3><span class="tag">Short clip</span></div>
         </article>
         <article class="piece">
-          <div class="frame"><video muted loop playsinline preload="none" poster="clips/shoe.jpg" src="clips/shoe.mp4"></video></div>
+          <div class="frame"><img class="anim" alt="" hidden data-src="clips/shoe.webp"><video muted loop playsinline preload="none" poster="clips/shoe.jpg" src="clips/shoe.mp4"></video></div>
           <div class="cap"><h3>Product showcase</h3><span class="tag">Short clip</span></div>
         </article>
         <article class="piece">
-          <div class="frame"><video muted loop playsinline preload="none" poster="clips/shaker.jpg" src="clips/shaker.mp4"></video></div>
+          <div class="frame"><img class="anim" alt="" hidden data-src="clips/shaker.webp"><video muted loop playsinline preload="none" poster="clips/shaker.jpg" src="clips/shaker.mp4"></video></div>
           <div class="cap"><h3>Product showcase</h3><span class="tag">Short clip</span></div>
         </article>
       </div>
@@ -1083,18 +1090,34 @@ main.ordering>section:not(.start){display:none}
   var cur=0,pat=0,device="p",angle=0,spin=0,intro=still?1:0,clock=0,t=0,last=0,busy=false,turning=false,paused=still,heroOn=true;
   var sideNow=[null,null,null];
 
-  var tapEl=document.getElementById("tapplay");
-  function play(v){if(!v)return;var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==="NotAllowedError"&&tapEl&&heroOn)tapEl.hidden=false;});}
+  /* Some phones only start a video after a tap (an iPhone in Low Power Mode does). When a play is refused,
+     show the moving-picture copy of that ad so it still moves, and remember that this phone needs a tap. */
+  var blocked=false;
+  function play(v){
+    if(!v)return;var p=v.play();
+    if(p&&p.catch)p.catch(function(e){
+      if(!e||e.name!=="NotAllowedError")return;
+      blocked=true;
+      var im=v.parentNode.querySelector("img.anim");
+      if(im&&v.paused){if(!im.getAttribute("src"))im.setAttribute("src",im.getAttribute("data-src"));im.hidden=false;}
+    });
+  }
   function running(){return !paused&&heroOn&&document.visibilityState==="visible";}
   function activeVideo(){return device==="l"?lapV:vids[cur];}
   function restart(v){try{if(v.readyState>0)v.currentTime=0;}catch(e){}}
   /* phones and touch screens decode one hero video at a time; side phones show their still picture */
   var lite=!!(window.matchMedia&&window.matchMedia("(max-width:760px), (pointer:coarse)").matches);
-  [].forEach.call(document.querySelectorAll(".post video,.hero2 video"),function(v){
-    v.addEventListener("playing",function(){v.classList.add("on");if(tapEl)tapEl.hidden=true;});
+  [].forEach.call(document.querySelectorAll(".post video,.hero2 video,.frame video"),function(v){
+    v.addEventListener("playing",function(){v.classList.add("on");var im=v.parentNode.querySelector("img.anim");if(im)im.hidden=true;});
   });
   /* the three phone ads all play while the phones are in view; the laptop ad plays while the laptop is */
   function sync(){
+    if(blocked){
+      /* once a tap has started the videos on such a phone, never stop them by ourselves: restarting would need another tap */
+      if(paused){vids.forEach(function(v){v.pause();});lapV.pause();}
+      else{vids.forEach(function(v){play(v);});play(lapV);}
+      return;
+    }
     var on=running(),ph=on&&(device==="p"||turning),lp=on&&(device==="l"||turning);
     vids.forEach(function(v){if(ph)play(v);else v.pause();});
     if(lp)play(lapV);else lapV.pause();
@@ -1237,8 +1260,8 @@ main.ordering>section:not(.start){display:none}
   setInterval(function(){
     if(!running())return;
     var want=[];
-    if(device==="p"||turning)want=want.concat(vids);
-    if(device==="l"||turning)want.push(lapV);
+    if(blocked||device==="p"||turning)want=want.concat(vids);
+    if(blocked||device==="l"||turning)want.push(lapV);
     want.forEach(function(v){
       var k=v.__k||(v.__k={t:-1,n:0});
       if(v.paused){play(v);k.n=0;k.t=-1;return;}
@@ -1252,7 +1275,7 @@ main.ordering>section:not(.start){display:none}
 
   // work section: each ad plays only while it is on screen
   var workIo=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){e.target.__vis=e.isIntersecting;if(e.isIntersecting)play(e.target);else e.target.pause();});
+    entries.forEach(function(e){e.target.__vis=e.isIntersecting;if(e.isIntersecting)play(e.target);else if(!blocked)e.target.pause();});
   },{threshold:0.5});
   [].forEach.call(document.querySelectorAll(".frame video"),function(v){workIo.observe(v);});
   // sound buttons on the featured films: one film can have sound at a time
